@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="cs" data-type="software"><head><meta charset="utf-8"><title>Kde domov můj? – školní kvíz</title>
+<meta name="description" content="Moderovaný týmový kvíz pro studenty SPŠ s bankou otázek a pěti režimy.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="gaming">
+<meta name="theme-color" content="#071130">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--g:#e8b931;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:linear-gradient(160deg,#0d1f5e,#050c2c);color:#fff;font:17px system-ui,-apple-system,"Segoe UI",sans-serif}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:14px;animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+h1{color:var(--g);text-align:center;font-size:clamp(2rem,6vw,4rem);margin:.2em 0;letter-spacing:.05em}
+h2{color:var(--g);font-size:.95rem;text-transform:uppercase;letter-spacing:.08em;margin:1.1em 0 .4em}
+.card{max-width:900px;margin:0 auto;background:#10236b;border:1px solid #e8b93155;border-radius:16px;padding:12px 22px 20px}
+input[type=text],select{background:#071246;color:#fff;border:1px solid #4b66c9;border-radius:10px;padding:9px 12px;font-size:1rem;width:100%;margin:3px 0}
+button{font:inherit;cursor:pointer;color:#fff;background:#1c3699;border:1px solid #e8b93199;border-radius:10px;padding:8px 14px;transition:.15s;touch-action:manipulation}
+button:hover:not(:disabled){background:#2b4cc4}button:disabled{opacity:.35;cursor:default}
+.row{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap}
+.tl{display:flex;gap:8px;align-items:center}.tl input[type=color]{width:46px;height:42px;padding:0;border:0;background:none}
+.sw{display:block;padding:6px 0}.sw input{margin-right:10px;accent-color:#e8b931;transform:scale(1.3)}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.chip{border:1px solid #4b66c9;border-radius:10px;padding:8px 10px;cursor:pointer;opacity:.65}.chip.on{border-color:var(--g);background:#2a45b055;opacity:1}.chip input{accent-color:#e8b931;margin-right:8px}
+.go{display:block;width:100%;margin-top:18px;font-size:1.6rem;font-weight:800;padding:13px;background:var(--g);color:#1d1400;border:0}.go:hover:not(:disabled){background:#ffd24a}
+#msg,#info{margin-top:10px;font-size:.92rem;color:var(--g)}#info{color:#b8c6ff}
+.rs{background:#0b3d2a;border:1px solid #4ad48a;border-radius:12px;padding:10px;margin-top:10px;text-align:center}
+#game{display:flex;flex-direction:column;overflow:hidden;padding:8px 10px 150px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.95rem;color:#b8c6ff}.hd button{padding:5px 10px}
+#brd{flex:1;min-height:0;display:flex}.bd{flex:1;display:grid;gap:8px;grid-template-rows:auto 1fr 1fr 1fr}
+.ch{background:#1a3194;border:1px solid #e8b93166;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 4px;font-weight:700;font-size:clamp(.7rem,1.5vw,1.4rem);line-height:1.1;overflow-wrap:anywhere}.ch i{font-style:normal;font-size:1.6em}
+.cl{font-size:clamp(1.8rem,5.5vw,5rem);font-weight:900;color:var(--g);background:#122580;border:2px solid #e8b931cc;border-radius:12px;padding:0;min-height:0}
+.cl:hover:not(:disabled){transform:scale(1.04);background:#1c36b0}.cl:disabled{opacity:.25;border-color:#4b66c9}
+#sc{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:#040a26;border-top:2px solid #e8b93166}
+.tb{flex:1;min-width:0;text-align:center;background:#0f1f72;border:3px solid var(--c);border-radius:12px;padding:2px 4px;transition:.3s;opacity:.8}
+.tb.act{opacity:1;transform:translateY(-6px) scale(1.04);background:#1d3399;box-shadow:0 0 0 2px var(--g)}
+.tn{font-size:clamp(.8rem,1.7vw,1.5rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act .tn{color:var(--g);font-weight:800}
+.ts{font-size:clamp(1.8rem,4.5vw,4rem);font-weight:900;color:var(--g);line-height:1}
+.adj button{padding:0 9px;font-size:.85rem;margin:1px}.jk{font-size:.85rem;letter-spacing:.2em}.jk s{text-decoration:none}.jk .u{opacity:.2;text-decoration:line-through}
+.ov{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#122a80,#060e38);display:flex;flex-direction:column;padding:12px 18px 155px;overflow-y:auto;animation:fi .35s}
+.qh{text-align:center;color:var(--g);font-weight:800;letter-spacing:.06em;font-size:clamp(1.1rem,2.4vw,2rem)}
+.an{align-self:center;border:3px solid var(--c);border-radius:20px;padding:3px 18px;margin:6px 0;font-size:clamp(1rem,2.2vw,1.8rem);font-weight:700}
+.tmr{height:12px;background:#0005;border-radius:8px;margin:6px 0;overflow:hidden}#bar{height:100%;background:var(--g);transition:width .1s linear}
+.late #bar{background:#e03c3c}#tt{text-align:center;font-size:clamp(1.5rem,3.5vw,3rem);font-weight:900;color:var(--g)}.late #tt{color:#ff6b6b}
+.qt{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(1.5rem,4vw,3.8rem);font-weight:700;line-height:1.2;margin:8px 0}
+.qo{display:grid;gap:10px}.op{display:flex;align-items:center;gap:16px;background:#14298f;border:2px solid #4b66c9;border-radius:12px;padding:12px 18px;font-size:clamp(1.2rem,2.8vw,2.5rem);text-align:left;width:100%}
+.op span{background:var(--g);color:#1d1400;border-radius:50%;min-width:1.7em;height:1.7em;display:grid;place-items:center;font-weight:900}
+.op.sel{border-color:var(--g);background:#2a45b0}.op.x{opacity:.25;text-decoration:line-through}.op.hid{visibility:hidden}
+.op.ok{background:#16803f;border-color:#6dffa5}.op.bad{opacity:.3}
+.jr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.jr button{font-size:clamp(1rem,2vw,1.5rem)}
+.okb{background:#16803f}.nob{background:#8a2222}.ca,.ex{text-align:center;font-size:clamp(1.1rem,2.2vw,1.8rem);margin:8px 0;color:#d6e0ff}.ca b{color:#6dffa5}
+#end{align-items:center;justify-content:center;text-align:center;padding-bottom:20px;z-index:70}
+#ew{font-size:clamp(2.2rem,7vw,6rem);font-weight:900;color:var(--g)}#el{list-style:none;padding:0;margin:16px auto;width:min(620px,92vw)}
+#el li{display:flex;gap:14px;background:#14298f;border-radius:10px;margin:6px 0;padding:8px 16px;font-size:clamp(1.2rem,2.6vw,2rem)}#el b{margin-left:auto;color:var(--g)}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;background:#e8b931;color:#1d1400;padding:8px 18px;border-radius:20px;font-weight:700;opacity:0;pointer-events:none;transition:.3s}#toast.on{opacity:1}
+@media(max-width:600px){.ch{font-size:.55rem}.cl{font-size:1.4rem}.ts{font-size:1.6rem}.jk{display:none}}
+
+/* Část 2: stejná modrozlatá hra, stejná společná hrana pro každý pracovní pohled. */
+:root{--ink:#f4f6ff;--muted:#b6c4ee;--coal:#071130;--panel:#101d4c;--line:#45598e;--mid:#1b306e;--alert:#ffd999;--score-h:140px}
+body{background:radial-gradient(ellipse at 75% -20%,#193888 0%,transparent 55%),var(--coal);color:var(--ink)}
+.scr{padding:16px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain}
+.edge{width:min(100%,1170px);margin-inline:auto}.short-edge{max-width:760px}
+button{min-height:44px;line-height:1.15;transition:background .16s,translate .16s,border-color .16s;overflow-wrap:anywhere}
+@media (hover:hover) {button:hover:not(:disabled){translate:0 -1px}}
+button:active:not(:disabled){translate:0 1px}
+:where(button,a,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #ffd86a;outline-offset:3px}
+.primary{color:#1d1400;background:var(--g);border-color:var(--g);font-weight:770}.primary:hover:not(:disabled){color:#1d1400;background:#ffd86a}
+.danger{background:#722638;border-color:#ee8994;color:#fff4f5}.danger:hover:not(:disabled){background:#91344a}.danger.secondary{background:#401c36}
+.skip{position:fixed;top:8px;left:8px;z-index:200;background:#ffe084;color:#141721;padding:12px;border-radius:8px;transform:translateY(-180%)}.skip:focus{transform:none}
+.noscript{margin:2rem;color:var(--alert)}
+.setup-hero{text-align:center;padding:clamp(12px,3vw,34px) 0 16px}.setup-hero h1{line-height:.98;font-weight:840;letter-spacing:-.04em;font-size:clamp(2.4rem,7vw,5.25rem);animation:title-in .5s ease-out both}
+.setup-hero p{margin:10px 0 0;color:var(--muted);font-size:clamp(1rem,2vw,1.3rem)}
+@keyframes title-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.setup-card{max-width:1170px;padding:clamp(14px,2.4vw,27px);background:#101d4ceb;border-color:#43588f}
+.setup-tools,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.setup-tools{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.setup-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(18px,4vw,44px)}.setup-grid>section{min-width:0}.setup-grid .row{justify-content:flex-start}
+.setup-grid h2:first-child{margin-top:0}.chip{min-height:44px;display:flex;align-items:center}.chip input{flex:none}
+.tl input[type=color]{height:44px;min-width:46px}.sw{min-height:38px;display:flex;align-items:center;gap:5px}.sw>input{flex:none}
+#mode-list{display:grid;gap:6px}.mode-row{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #45598e99;padding:5px 0}
+.mode-row label{display:flex;align-items:flex-start;gap:8px;padding:5px 0;cursor:pointer;min-width:0}.mode-row input{margin:.28em 1px 0;accent-color:var(--g);width:18px;height:18px;flex:none}.mode-row b,.mode-row small{display:block}.mode-row small{color:var(--muted);font-size:.84rem;margin-top:3px;line-height:1.35}.mode-order{display:flex;gap:4px;flex:none}.mode-order button{min-width:44px;padding:5px}
+:is(input[type=text],input[type=search],input[type=number],select,textarea){min-height:44px;background:#0a153a;color:var(--ink);border:1px solid #5971a7;border-radius:8px;padding:9px 11px;font:inherit;font-size:1rem;width:100%;margin:3px 0}textarea{display:block;resize:vertical;min-height:64px}input[type=search]{appearance:none}input::placeholder,textarea::placeholder{color:#98a8d7;opacity:1}
+.scr table{border-collapse:collapse;width:100%;text-align:left;font-size:.94rem}.scr th,.scr td{padding:8px 10px;border-bottom:1px solid #41568d99;vertical-align:middle}.scr th{color:#dbe4ff;font-size:.82rem}.scr td{overflow-wrap:anywhere}
+.tool-head,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tool-head{margin:7px 0 18px}.tool-head h1{font-size:clamp(1.95rem,4.8vw,3.8rem);line-height:1.04;letter-spacing:-.044em;text-align:left;margin:0}.tool-head p{margin:8px 0 0;color:var(--muted)}
+.panel{padding:clamp(14px,2vw,22px);background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}.panel h2{color:var(--ink);font-size:1.05rem;text-transform:none;letter-spacing:0;margin:0 0 11px}.panel-head h2{margin:0}.panel-head{margin-bottom:12px}.panel>p{margin:.4em 0 .85em}.quiet{color:var(--muted);font-size:.92rem}.notice{color:#fff3dc;border:1px solid #c19042;background:#3e2d38;border-radius:8px;padding:10px 12px}.notice p{margin:0 0 10px}#msg:empty,#import-status:empty,#used-status:empty{display:none}
+.tool-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:14px}.bank-aside{display:grid;gap:14px;min-width:0}.filters{display:grid;grid-template-columns:1.25fr 1.1fr minmax(65px,.52fr) 1fr;gap:8px;margin-bottom:12px}.panel label,.group-input label{display:block;font-size:.88rem;color:#dce4ff}.panel input[type=file]{font:inherit;font-size:.87rem;display:block;width:100%;margin:5px 0 10px;min-height:34px}.panel input[type=file]::file-selector-button{background:#263b76;color:var(--ink);border:1px solid #6880b6;border-radius:6px;padding:6px;margin-right:8px}
+#transfer-title~label:not(:first-of-type),#used-policy{margin-top:8px}.panel .actions{margin-top:10px}.table-scroll{overflow:auto}.library td:first-child small{display:block;color:var(--muted);margin-top:4px}.library td:last-child{width:1%;white-space:nowrap}.library td:nth-child(2){font-variant-numeric:tabular-nums;color:#ffdf75}.count-table th:not(:first-child),.count-table td:not(:first-child){text-align:right}.pager{display:flex;gap:8px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.88rem;margin-top:10px}.pager:empty{display:none}.pager button{min-width:44px}.format{margin-top:14px}.format #format-body{margin:12px 0}.format h3{margin:.9rem 0 .2rem;font-size:1rem}.format ul{padding-left:22px}.format li+li{margin-top:.35em}.format code{color:#ffe187;overflow-wrap:anywhere}.format pre,#import-error-list{background:#0a153a;color:#ecf0ff;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;padding:10px;max-height:18rem;overflow:auto}.panel summary{cursor:pointer;min-height:36px;color:#e5eaff;font-weight:700;line-height:1.4;padding-block:5px}
+.edit-grid{display:grid;grid-template-columns:1fr 1fr .45fr .9fr;gap:10px}.edit-grid+label,#edit-type-fields,#edit-type-fields+label,.media-fields{margin-top:9px}.group-fieldset{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:8px 10px;min-width:0}.group-fieldset legend{color:#dbe4ff;font-size:.94rem;padding:0 4px}.group-fieldset p{margin:2px 0 6px}.form-errors{color:#ffd4d8;background:#3b1b38;border-radius:8px;padding:9px 12px 9px 30px}.editor-actions{justify-content:space-between}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.metric{border-top:2px solid var(--g);background:#17295d;border-radius:0 0 10px 10px;padding:12px}.metric strong{display:block;color:#ffdf75;font-size:clamp(1.55rem,4vw,2.65rem);line-height:1;font-variant-numeric:tabular-nums}.metric span{display:block;color:var(--muted);margin-top:6px;font-size:.88rem}.history-panel .actions{margin-bottom:12px}.history-panel select{max-width:330px}
+#game{padding-bottom:calc(var(--score-h) + 10px + env(safe-area-inset-bottom));overflow:hidden}.hd{margin-bottom:10px}.hd strong,.hd #pg{display:block}.hd strong{color:#ffe17a;font-size:1.04rem}.hd .game-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hd button{min-width:44px;padding:7px 10px}.bd{min-width:100%;grid-template-columns:repeat(var(--columns),minmax(76px,1fr));grid-template-rows:auto repeat(3,minmax(46px,1fr));grid-auto-flow:row}#brd{overflow:auto}.ch{font-size:clamp(.65rem,1.4vw,1.25rem);min-height:54px}.cl{min-height:46px}
+#stage{align-self:center;width:min(760px,100%);overflow:auto;margin:auto 0;padding:6px}.stage-card{padding:clamp(14px,3.8vw,32px);border:1px solid #6075ac;background:#0f2053;border-radius:15px}.stage-card h1{color:#ffe17a;text-align:left;margin:0 0 .35em;letter-spacing:-.035em;font-size:clamp(1.8rem,5vw,3.35rem)}.stage-card p{color:#d8e2ff;margin:.45em 0 1em}.stage-card .actions{margin-top:14px}.round-id{display:block;color:var(--muted);font-weight:640;font-size:.9rem;margin-bottom:10px}.round-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}.round-list li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 2px}.bet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bet-grid label,.entry-team{display:block;padding:9px;border:1px solid var(--line);border-radius:8px}.bet-grid small{display:block;color:var(--muted)}.bet-grid input{margin-top:5px}.bets-note{color:var(--alert)!important}
+#sc{min-height:0;gap:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));overflow-x:auto;overflow-y:hidden}.tb{min-width:55px;flex-basis:0;max-width:98%;padding-top:4px}.tb.act{transform:none}.ts{font-variant-numeric:tabular-nums;font-size:clamp(1.45rem,4vw,3.25rem)}.tn{font-size:clamp(.71rem,1.8vw,1.42rem)}.adj{display:flex;justify-content:center;gap:3px}.adj button{min-height:36px;min-width:24px;padding:0 clamp(2px,1vw,10px);margin:1px 0}.tb.act .ts{font-weight:900}
+#q{overscroll-behavior:contain;bottom:calc(var(--score-h) + env(safe-area-inset-bottom));padding:12px max(15px,env(safe-area-inset-right)) 16px max(15px,env(safe-area-inset-left))}.q-inner{width:min(100%,1030px);min-height:100%;margin-inline:auto;display:flex;flex-direction:column}.q-inner:has(.q-media),.q-inner:has(.group-grid){min-height:0}.tmr{flex:none}.qt{min-height:min-content;overflow-wrap:anywhere;white-space:pre-line}.q-inner .qt{flex:1 0 auto}.qh{line-height:1.3}.q-time{display:flex;align-items:center;justify-content:center;gap:12px}#tt{font-variant-numeric:tabular-nums}.q-time button{font-size:.86rem}.q-media{margin:8px auto;max-width:100%;text-align:center}.q-media img{display:block;max-width:100%;max-height:min(260px,34vh);object-fit:contain;background:#fff;border-radius:8px;margin:auto}.q-media audio{display:block;width:min(460px,76vw);margin:5px auto;max-width:100%}.q-media p{color:#dfecff}.q-media details{margin:5px auto}.qo button:disabled{opacity:1;cursor:default}.qo .bad:disabled,.qo .x:disabled{opacity:.42}.qo .hid:disabled{visibility:hidden}.op>span{flex:none}.op{overflow-wrap:anywhere;line-height:1.16}.prompt-field{width:min(100%,560px);margin:7px auto;color:#e1e9ff}.prompt-field input{font-size:1.12rem}.q-inner .ca,.q-inner .ex{overflow-wrap:anywhere}.q-inner .ex{white-space:pre-line}.q-inner .go{font-size:clamp(1.05rem,2.6vw,1.65rem)}.q-foot{margin:4px auto;font-size:.88rem;color:var(--muted);text-align:center}.q-feedback{color:#ffdc91;min-height:1.15em;text-align:center;margin:3px 0}.order-list{list-style:none;padding:0;margin:8px auto;width:min(100%,620px);display:grid;gap:6px}.order-list li{display:flex;align-items:center;gap:8px;padding:4px 8px;background:#172e78;border:1px solid #6983bc;border-radius:8px}.order-list li>span{flex:1;overflow-wrap:anywhere}.order-list button{min-width:44px;padding:5px}.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:8px 0}.group-input input,.group-input select{margin-top:4px}.entry-team small{font-size:.84rem;color:var(--muted)}.entry-team label{margin-top:5px}.group-outcomes{width:min(100%,680px);margin:4px auto;list-style:none;padding:0}.group-outcomes li{display:grid;grid-template-columns:minmax(100px,.85fr) minmax(0,1.1fr) auto;gap:6px;padding:7px;border-bottom:1px solid #6783b488;align-items:center;overflow-wrap:anywhere}.group-outcomes b{color:#9dfac1}.group-outcomes .loss{color:#ffb6bc}.group-outcomes small{color:#c6d4fb}.answer-negative{color:#ffb6bc!important}
+#end{display:block;text-align:left;padding:calc(16px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));isolation:isolate}#ew{font-size:clamp(2rem,7vw,5rem);line-height:1;letter-spacing:-.06em;overflow-wrap:anywhere}.end-inner{max-width:910px;position:relative;z-index:1}.end-head{text-align:center;margin-bottom:12px}.end-head p{color:#e4ebff;margin:0;font-weight:730}.end-actions{justify-content:center;margin:12px 0}.end-inner #el{width:100%;margin:0}.end-inner #el li{background:#172957;border:1px solid #41598c;margin:5px 0;font-size:1rem;padding:8px 10px;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:start;gap:6px}.end-inner #el strong,.end-inner #el small{display:block;overflow-wrap:anywhere}.end-inner #el small{color:var(--muted);margin-top:3px}#best-cat{margin:8px 0 0;color:var(--muted)}
+#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin:0 auto 13px;width:min(100%,700px)}.podium-block{position:relative;order:var(--slot);display:flex;flex-direction:column;justify-content:flex-end;min-height:var(--h);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px 12px 8px 8px;background:linear-gradient(180deg,#223875,#142353);padding:10px;text-align:center;animation:podium-rise .65s cubic-bezier(.16,.79,.34,1) both;animation-delay:var(--delay)}.podium-block strong{overflow-wrap:anywhere}.podium-block b{color:#ffdf75;font-size:1.2rem}.podium-rank{color:#dce4ff;font-size:clamp(1.5rem,4vw,2.7rem);font-weight:850;font-variant-numeric:tabular-nums}.podium-block.first{background:linear-gradient(180deg,#63502c,#243052);border-top-color:#ffe077}.podium-block.first .podium-rank{color:#ffe077}@keyframes podium-rise{from{transform:translateY(18px) scaleY(.85);transform-origin:bottom;opacity:0}}
+#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti-dot{position:absolute;top:-16px;left:var(--x);width:7px;height:11px;background:var(--c);animation:rain var(--life) cubic-bezier(.35,.25,.58,1) var(--delay) both}@keyframes rain{0%{opacity:0;transform:translate(0,-15px) rotate(0)}12%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translate(var(--drift),min(80vh,750px)) rotate(470deg)}}
+.results-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:14px;align-items:start}.result-entry{border-top:1px solid var(--line);padding:8px 0}.result-entry summary{font-weight:650}.result-entry p{margin:.45em 0;color:var(--muted)}.result-entry ol,.winner-list{margin:6px 0;padding-left:22px}.result-entry li,.winner-list li{overflow-wrap:anywhere}.result-entry li+li,.winner-list li+li{margin-top:4px}
+#toast{max-width:min(94vw,560px);text-align:center;top:calc(12px + env(safe-area-inset-top))}
+@media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.edit-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:630px){:root{--score-h:101px}.setup-grid,.bank-aside,.results-grid{grid-template-columns:1fr}.setup-hero h1{font-size:clamp(2.1rem,9vw,3.1rem)}#cats{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{font-size:.85rem;overflow-wrap:anywhere}.setup-tools{gap:5px}.setup-tools button{flex:1 1 98px;font-size:.85rem;padding:7px 6px}.hd{flex-direction:column;align-items:stretch;gap:5px}.hd .game-actions{justify-content:flex-start}.hd #pg{font-size:.82rem}.tb{min-width:48px}.adj button{min-height:34px}.q-inner .op{padding:9px 10px;gap:8px}.q-inner .jr button{font-size:1rem}.group-outcomes li{font-size:.86rem}.bet-grid{grid-template-columns:minmax(0,1fr)}.end-inner #el li{font-size:.88rem}.end-actions button{flex:1 1 auto}.podium-block{min-height:auto;padding:7px 4px;font-size:.9rem;order:var(--sr)}.podium-rank{line-height:1.2}.panel input[type=file]{padding:4px 0}.table-scroll td,.table-scroll th{padding:7px 5px}}
+@media(max-width:360px){.edit-grid,.filters{grid-template-columns:1fr}.metric{padding:8px}.metrics{gap:5px}#sc{padding-inline:3px;gap:3px}.tb{border-width:2px}.adj button{min-width:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.confetti-dot{display:none}}
+
+#cats{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.chip{overflow-wrap:anywhere;line-height:1.13}.sw input[type=range]{transform:none}.setup-card .go{margin-top:14px}
+#bank-import-jump{display:none}.bank-tool-actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:740px){.tool-layout{grid-template-columns:minmax(0,1fr)}.bank-aside{grid-template-columns:repeat(2,minmax(0,1fr))}#bank-import-jump{display:inline-block}}
+@media(max-width:630px){.bank-aside{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:700px){.adj button{min-width:44px;min-height:44px}}
+.file-control{display:flex;align-items:center;gap:8px;position:relative;margin:4px 0 8px;min-width:0}
+.file-control input[type=file]{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;margin:0;pointer-events:none}
+.file-control label{display:inline-flex;align-items:center;min-height:44px;background:#263b76;border:1px solid #6880b6;border-radius:8px;padding:5px 9px;cursor:pointer;flex:none}
+.file-control:focus-within label{outline:2px solid #ffd86a;outline-offset:3px}
+.file-control span{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere;min-width:0}
+.text-action{border:0;background:transparent;color:#ffe17a;text-decoration:underline;text-underline-offset:3px;padding-inline:0}
+.text-action:hover:not(:disabled){background:transparent;color:#fff4bb}
+@media (min-width:631px) and (max-width:900px){.chip{font-size:.89rem}}
+</style></head><body>
+<a class="skip" href="#workspace-heading">Přeskočit na obsah</a>
+<noscript><p class="noscript">Kvíz potřebuje povolený JavaScript.</p></noscript>
+
+<main id="setup" class="scr" hidden><header class="setup-hero edge" data-enter><h1 id="workspace-heading" tabindex="-1">KDE DOMOV MŮJ?</h1><p>Týmový kvíz pro SPŠ</p></header>
+<div class="card setup-card"><div class="setup-tools"><button id="bank-open">Správce otázek</button><button id="history-open">Historie otázek</button><button id="results-open">Výsledky her</button></div>
+<p id="storage-note" class="notice" role="status" hidden></p>
+<div id="resume" class="rs" hidden></div>
+<div class="setup-grid"><section aria-labelledby="team-heading"><h2 id="team-heading">Počet týmů</h2><div class="row"><button id="tm" aria-label="Odebrat tým">−</button><b id="tn" style="font-size:2rem;color:#e8b931"></b><button id="tp" aria-label="Přidat tým">+</button></div>
+<h2>Týmy – název a barva</h2><div id="tl"></div>
+<h2><label for="st">Začínající tým</label></h2><select id="st"></select>
+<h2><label for="lim">Čas na otázku</label></h2><select id="lim"></select>
+<h2 id="mechanics-heading">Herní mechaniky</h2>
+<label class="sw"><input type="checkbox" data-f="steal">Krádež otázky po špatné odpovědi</label>
+<label class="sw"><input type="checkbox" data-f="secret">Tajné políčko (dvojnásobné body)</label>
+<label class="sw"><input type="checkbox" data-f="jok">Žolíci (½, +čas, ×2)</label>
+<label class="sw"><input type="checkbox" data-f="opts">Zobrazovat možnosti A, B, C</label>
+<label class="sw"><input type="checkbox" data-f="snd">Zvukové efekty</label>
+<label class="sw">Hlasitost <input type="range" min="0" max="1" step=".05" data-f="vol" style="width:60%"></label>
+</section><section aria-labelledby="modes-heading"><h2 id="modes-heading">Režimy soutěže</h2><div id="mode-list"></div>
+<h2>Kategorie</h2><div id="cats"></div>
+<div class="row" style="margin-top:8px"><input type="text" id="nk" aria-label="Nová kategorie" maxlength="80" placeholder="Nová kategorie" style="flex:1"><button id="ak">+ Přidat kategorii</button></div>
+</section></div><button class="go" id="go">▶ Zahájit hru</button><div id="msg" role="status"></div><div id="info"></div>
+<button class="fs" style="margin-top:10px">⛶ Celá obrazovka (F)</button>
+</div></main>
+
+<main id="game" class="scr" hidden>
+<div class="hd"><div><strong id="game-mode"></strong><span id="pg"></span></div><div class="game-actions"><button id="und">↶ Zpět</button> <button class="fs" aria-label="Celá obrazovka">⛶</button> <button id="fin">■ Ukončit</button></div></div>
+<div id="stage" hidden></div>
+<div id="brd"></div></main>
+<div id="sc" aria-label="Skóre týmů" hidden></div><div id="q" class="ov" role="region" aria-label="Otázka" hidden></div>
+<main id="bank" class="scr tool-screen" hidden aria-labelledby="bank-title">
+  <div class="edge">
+    <header class="tool-head"><div><h1 id="bank-title" tabindex="-1">Správce otázek</h1><p id="bank-count"></p></div><div class="bank-tool-actions"><button id="bank-import-jump">Import a export</button><button data-home>← Na úvod</button></div></header>
+    <div class="tool-layout">
+      <section class="panel library" aria-labelledby="library-title">
+        <header class="panel-head"><h2 id="library-title">Banka otázek</h2><button class="primary" id="q-add">Přidat otázku</button></header>
+        <div class="filters">
+          <label>Hledat <input type="search" id="q-search" placeholder="Text nebo ID"></label>
+          <label>Kategorie <select id="q-category"></select></label>
+          <label>Body <select id="q-points"><option value="">Vše</option><option>5</option><option>10</option><option>15</option></select></label>
+          <label>Typ <select id="q-type"></select></label>
+        </div>
+        <p id="q-empty" class="quiet" hidden></p>
+        <div class="table-scroll" id="bank-table" tabindex="0" role="region" aria-label="Seznam otázek"><table>
+          <thead><tr><th scope="col">Otázka</th><th scope="col">Body</th><th scope="col">Úprava</th></tr></thead><tbody id="q-rows"></tbody>
+        </table></div>
+        <div id="q-pages" class="pager"></div>
+      </section>
+      <aside class="bank-aside">
+        <section class="panel" aria-labelledby="transfer-title">
+          <h2 id="transfer-title" tabindex="-1">Import a export</h2>
+          <label for="import-mode">Jak uložit import</label><select id="import-mode"><option value="add">Přidat ke stávajícím</option><option value="replace">Nahradit celou databázi</option></select>
+          <label id="q-file-label" for="q-file">Soubor JSON nebo CSV</label>
+          <div class="file-control"><input id="q-file" type="file" aria-labelledby="q-file-label" accept=".json,.csv,.tsv,application/json,text/csv,text/tab-separated-values"><label for="q-file">Vybrat soubor</label><span id="q-filename">Žádný soubor</span></div>
+          <label for="q-import-text">Nebo vlož JSON</label><textarea id="q-import-text" rows="4" spellcheck="false" placeholder='[{"id":"mapa-01",…}]'></textarea>
+          <div class="actions"><button class="primary" id="q-import">Importovat</button><button id="q-export">Stáhnout banku</button></div>
+          <button id="format-jump" class="text-action">Formát a ukázka</button>
+          <p id="import-status" class="quiet" role="status" aria-live="polite"></p>
+          <details id="import-issues" hidden><summary id="import-summary">Chyby importu</summary><pre id="import-error-list" tabindex="0"></pre></details>
+          <div id="import-confirm" class="notice" hidden><p id="import-confirm-text"></p><div class="actions"><button class="danger" id="q-replace">Nahradit databázi</button><button id="q-replace-cancel">Zrušit</button></div></div>
+        </section>
+        <section class="panel" aria-labelledby="counts-title">
+          <h2 id="counts-title">Otázky podle obtížnosti</h2>
+          <div class="table-scroll"><table class="count-table" aria-label="Počty otázek podle kategorie a bodů"><thead><tr><th scope="col">Kategorie</th><th scope="col">5 b</th><th scope="col">10 b</th><th scope="col">15 b</th></tr></thead><tbody id="q-counts"></tbody></table></div>
+          <div id="count-pages" class="pager"></div>
+        </section>
+      </aside>
+    </div>
+    <details id="format" class="panel format"><summary id="format-title">Formát JSON a CSV</summary><div id="format-body"><h3>Jak předat zadání ChatGPT</h3>
+<p>Požádej o české otázky pro SPŠ jako platný JSON bez Markdownu. Ať použije tento formát a vytvoří nová unikátní ID i texty otázek. Vysvětlení patří do <code>v</code>.</p>
+<pre>{"version":1,"questions":[{"id":"sp-001","kat":"Informatika","b":5,"typ":"abc","q":"Která přípona označuje soubor JSON?","o":[".jpg",".json",".wav"],"s":1,"v":"JSON je textový formát pro výměnu dat."}]}</pre>
+<p>Import přijímá i samotné pole <code>[{…}]</code> a starší formát <code>{"otazky":[{…}]}</code> s kategorií <code>k</code>. V novém formátu použij obálku výše nebo pole. V JSON se čísla zapisují bez uvozovek a s desetinnou tečkou.</p>
+<h3>Povinná pole každé otázky</h3>
+<ul>
+<li><code>id</code> je text, 1–100 znaků, začíná písmenem nebo číslicí. Povolené znaky jsou A–Z, a–z, 0–9, tečka, podtržítko, dvojtečka a pomlčka. ID musí být jedinečné, zachovává velikost písmen a spojuje otázku s historií. ID <code>b0</code> až <code>b59</code> patří původní sadě, <code>l001</code> až <code>l120</code> starší doplňkové bance.</li>
+<li><code>kat</code> je název kategorie, 1–80 znaků, bez svislítka a odřádkování. Nová kategorie se při importu přidá do nabídky.</li>
+<li><code>b</code> je bodová obtížnost. Použij číslo <code>5</code>, <code>10</code> nebo <code>15</code>.</li>
+<li><code>typ</code> je jeden z osmi klíčů v tabulce. <code>q</code> je text otázky o délce 1–1500 znaků. Text se při kontrole duplicit porovnává bez rozdílů ve velikosti písmen, diakritice, mezerách a závěrečné tečce, otazníku či vykřičníku.</li>
+<li><code>s</code> je správná odpověď. Její formát závisí na typu otázky.</li>
+</ul>
+<div class="table-scroll"><table aria-label="Typy otázek"><thead><tr><th scope="col">typ</th><th scope="col">Povinná a další pole podle typu</th></tr></thead><tbody>
+<tr><th scope="row"><code>abc</code></th><td><code>o</code> je pole právě tří různých textů. <code>s</code> je index správné volby <code>0</code>, <code>1</code> nebo <code>2</code>.</td></tr>
+<tr><th scope="row"><code>otevrena</code></th><td><code>s</code> je text, 1–500 znaků. Nepovinné <code>alternativy</code> je pole až 30 různých uznávaných odpovědí.</td></tr>
+<tr><th scope="row"><code>pravda</code></th><td><code>s</code> je logická hodnota <code>true</code> nebo <code>false</code>.</td></tr>
+<tr><th scope="row"><code>odhad</code></th><td><code>s</code> je číslo od −10¹⁵ do 10¹⁵. Nepovinná <code>tolerance</code> je číslo od 0 do 10¹⁵ (výchozí 0), <code>jednotka</code> je text do 40 znaků. Odhadovačka vždy porovnává vzdálenost od <code>s</code>.</td></tr>
+<tr><th scope="row"><code>obrazek</code></th><td>Odpověď je stejná jako u <code>otevrena</code> nebo, s polem <code>o</code>, jako u <code>abc</code>. Pro zobrazení obrázku použij <code>img</code> a <code>alt</code>.</td></tr>
+<tr><th scope="row"><code>zvuk</code></th><td>Odpověď je stejná jako u <code>otevrena</code> nebo, s polem <code>o</code>, jako u <code>abc</code>. Zvuk lze přidat přes <code>audio</code>, pro hraní bez zvuku použij <code>prepis</code>.</td></tr>
+<tr><th scope="row"><code>razeni</code></th><td><code>polozky</code> je pole 2–12 různých textů. <code>s</code> je jejich pořadí jako pole indexů od nuly, každý právě jednou. Pro <code>["C","A","B"]</code> je abecední pořadí <code>[1,2,0]</code>.</td></tr>
+<tr><th scope="row"><code>schema</code></th><td>Odpověď je stejná jako u <code>otevrena</code> nebo, s polem <code>o</code>, jako u <code>abc</code>. Schéma se načte z <code>img</code> nebo z pole <code>svg</code>.</td></tr>
+</tbody></table></div>
+<p>Každý řetězec v <code>o</code>, <code>alternativy</code> a <code>polozky</code> smí mít maximálně 500 znaků.</p>
+<h3>Nepovinná společná pole</h3>
+<ul>
+<li><code>v</code> je vysvětlení po vyhodnocení, nejvýše 3000 znaků.</li>
+<li><code>img</code> je HTTP(S) adresa nebo data URI do 4 000 000 znaků. Podporuje PNG, JPEG, GIF, WebP a AVIF v Base64 a statické SVG jako kódované XML nebo Base64. <code>alt</code> je textový popis obrázku do 240 znaků.</li>
+<li><code>svg</code> je zdroj statického SVG s <code>xmlns="http://www.w3.org/2000/svg"</code>, nejvýše 200 000 znaků. Použij základní tvary, čáry, text, skupiny, vložené značky a přechody. Externí odkazy, styly, skripty a aktivní prvky se odmítnou. Vyber <code>img</code> nebo <code>svg</code>.</li>
+<li><code>audio</code> je HTTP(S) adresa nebo data URI zvuku v Base64 do 4 000 000 znaků. Pro Safari použij MP3, AAC nebo WAV. <code>prepis</code> je text přepisu nebo náhradního zadání do 1500 znaků.</li>
+</ul>
+<p>Neznámá pole se odmítnou. Pokud média chybí, hra dál zobrazí text a dostupný přepis. Vnější adresy médií vyžadují internet, vložená data fungují offline.</p>
+<h3>Import z CSV</h3>
+<p>Ulož UTF-8 s hlavičkou. Oddělovačem může být čárka, středník nebo tabulátor. Použij stejná jména sloupců jako v JSON. Pokud pole <code>o</code> nepoužiješ, volby lze zapsat do tří sloupců s velkými písmeny <code>A;B;C</code>. Pole v buňkách zapiš jako JSON a zdvoj uvozovky uvnitř buňky. U čísel lze použít desetinnou čárku, u pravdy a lži přijímáme i <code>1/0</code> nebo <code>pravda/lež</code>.</p>
+<pre>id;kat;b;typ;q;A;B;C;s;v
+sp-002;Věda a technika;5;abc;Který plyn tvoří největší část atmosféry?;Dusík;Kyslík;Oxid uhličitý;0;Přibližně 78 % objemu tvoří dusík.</pre>
+<h3>Historie a výsledky</h3>
+<p>Soubor historie má tvar <code>{"version":1,"used":["b0","sp-001"]}</code>. Historie se při výměně banky zachová. Export výsledků obsahuje <code>version</code> a <code>results</code>. Každá hra má <code>id</code>, čas <code>d</code> v milisekundách od Unixové epochy, poslední <code>mode</code>, seřazené <code>modes</code> a pole týmů <code>T</code>. Tým nese <code>n</code> (název), <code>c</code> (barva), <code>s</code> (body), <code>ok</code> a <code>bad</code> (počty odpovědí) a <code>kt</code> (správné odpovědi podle kategorií).</p>
+</div><button id="sample-download">Stáhnout ukázku všech typů</button></details>
+  </div>
+</main>
+<main id="editor" class="scr tool-screen" hidden aria-labelledby="editor-title">
+  <div class="edge short-edge">
+    <header class="tool-head"><h1 id="editor-title" tabindex="-1">Otázka</h1><button id="editor-back">← Zpět do banky</button></header>
+    <form class="panel" id="editor-form" novalidate>
+      <div class="edit-grid">
+        <label>ID <input id="edit-id" type="text" spellcheck="false" maxlength="100"></label>
+        <label>Kategorie <input id="edit-kat" type="text" list="edit-categories" maxlength="80"><datalist id="edit-categories"></datalist></label>
+        <label>Body <select id="edit-b"><option>5</option><option>10</option><option>15</option></select></label>
+        <label>Typ <select id="edit-typ"></select></label>
+      </div>
+      <label>Text otázky <textarea id="edit-q" rows="3" maxlength="1500"></textarea></label>
+      <div id="edit-type-fields"></div>
+      <label>Vysvětlení po odpovědi <textarea id="edit-v" rows="2" maxlength="3000"></textarea></label>
+      <details class="media-fields"><summary>Obrázek, zvuk a schéma</summary>
+        <label>Obrázek (URL nebo data URI) <input id="edit-img" type="text" spellcheck="false"></label>
+        <label>Popis obrázku <input id="edit-alt" type="text" maxlength="240"></label>
+        <label>Zvuk (URL nebo data URI) <input id="edit-audio" type="text" spellcheck="false"></label>
+        <label>Přepis nebo náhradní zadání <textarea id="edit-prepis" rows="2" maxlength="1500"></textarea></label>
+        <label>SVG schéma (zdrojový kód) <textarea id="edit-svg" rows="3" spellcheck="false" maxlength="200000"></textarea></label>
+      </details>
+      <ul class="form-errors" id="edit-errors" role="alert" hidden></ul>
+      <div id="editor-notice" class="notice" role="status" hidden></div>
+      <div class="actions editor-actions"><button class="primary" type="submit" id="edit-submit">Uložit otázku</button><button type="button" class="danger secondary" id="edit-delete" hidden>Smazat otázku</button></div>
+    </form>
+  </div>
+</main>
+<main id="history" class="scr tool-screen" hidden aria-labelledby="history-title">
+  <div class="edge short-edge">
+    <header class="tool-head"><h1 id="history-title" tabindex="-1">Historie otázek</h1><button data-home>← Na úvod</button></header>
+    <div class="metrics" id="history-metrics"></div>
+    <section class="panel history-panel" aria-labelledby="history-transfer">
+      <h2 id="history-transfer">Záloha historie</h2>
+      <p>Historie rozhoduje, které otázky ještě mohou padnout. Přenáší se podle ID otázky.</p>
+      <div class="actions"><button class="primary" id="used-export">Stáhnout historii</button><button class="danger secondary" id="used-reset">Vymazat historii</button></div>
+      <label for="used-policy">Jak uložit import historie</label><select id="used-policy"><option value="merge">Sloučit se stávající</option><option value="replace">Nahradit historii</option></select>
+      <label id="used-file-label" for="used-file">Soubor JSON</label>
+      <div class="file-control"><input id="used-file" type="file" aria-labelledby="used-file-label" accept=".json,application/json"><label for="used-file">Vybrat soubor</label><span id="used-filename">Žádný soubor</span></div>
+      <div class="actions"><button id="used-import">Importovat historii</button></div>
+      <p id="used-status" class="quiet" role="status"></p>
+    </section>
+  </div>
+</main>
+<main id="results" class="scr tool-screen" hidden aria-labelledby="results-title">
+  <div class="edge">
+    <header class="tool-head"><h1 id="results-title" tabindex="-1">Výsledky her</h1><button id="results-back">← Na úvod</button></header>
+    <div id="result-metrics" class="metrics"></div>
+    <div class="results-grid">
+      <section class="panel" aria-labelledby="winners-title"><h2 id="winners-title">Výhry podle týmu</h2><div id="winners"></div></section>
+      <section class="panel" aria-labelledby="recent-title"><header class="panel-head"><h2 id="recent-title">Odehrané hry</h2><button id="res-export">Stáhnout výsledky</button></header><div id="recent"></div><div class="pager" id="result-pages"></div></section>
+    </div>
+  </div>
+</main>
+<div id="end" class="ov" hidden aria-labelledby="ew">
+  <div id="confetti" aria-hidden="true"></div>
+  <div class="edge end-inner">
+    <header class="end-head"><p id="end-title">Vítěz soutěže</p><h1 id="ew" tabindex="-1"></h1></header>
+    <div id="podium" aria-label="Stupně vítězů"></div>
+    <section class="panel" aria-labelledby="team-stats-title"><h2 id="team-stats-title">Úspěšnost týmů</h2><ol id="el"></ol><p id="best-cat"></p></section>
+    <div class="actions end-actions"><button class="primary" id="again">Nová hra se stejnými týmy</button><button id="end-results">Historie výsledků</button><button id="end-export">Stáhnout výsledky</button><button data-home>← Na úvod</button></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const KAT=[["Elektrotechnika","⚡"],["Zeměpis","🌍"],["Historie","🏛️"],["Automotive","🚗"],["Sexuální výchova","❤️"],["Informatika","💻"],["Všeobecný přehled","🧠"],["Logika a chytáky","🧩"],["Filmy a seriály","🎬"],["Hudba","🎵"],["Sport","⚽"],["Věda a technika","🔬"],["Česká republika","🇨🇿"],["Zajímavosti a kuriozity","✨"]];
+const OLD=[0,1,2,3,4,5,6,7,8,13]; // starý index kategorie -> nový název
+// Původní RAW v pořadí b0–b59. Řádky se při rozšiřování banky nemění.
+const RAW=`0|5|Jaká je frekvence rozvodné sítě v ČR?|60 Hz|50 Hz|100 Hz|1|V Evropě je to 50 Hz, v USA 60 Hz.
+0|5|Který z běžných kovů vede proud nejlépe?|Stříbro|Hliník|Olovo|0|Stříbro je nejlepší vodič, měď je těsně za ním a mnohem levnější.
+0|10|Co dělá dioda v obvodu?|Zesiluje signál|Propouští proud jen jedním směrem|Ukládá elektrický náboj|1|Dioda vede v propustném směru, v závěrném téměř ne.
+0|10|Kolik wattů má spotřebič, kterým při 230 V teče proud 2 A?|115 W|460 W|4600 W|1|P = U·I = 230·2 = 460 W.
+0|15|Amplituda sinusového napětí v zásuvce je asi 325 V. Jaká je jeho efektivní hodnota?|230 V|325 V|460 V|0|Uef = Um/√2 ≈ 325/1,414 ≈ 230 V.
+0|15|Dva stejné rezistory 100 Ω zapojíme paralelně. Jaký bude výsledný odpor?|200 Ω|50 Ω|100 Ω|1|Paralelně se stejné odpory dělí počtem: 100/2 = 50 Ω.
+1|5|Jaké je hlavní město Austrálie?|Sydney|Canberra|Melbourne|1|Canberra vznikla jako kompromis mezi Sydney a Melbourne.
+1|5|Která hora je nejvyšší na světě?|K2|Mount Everest|Kančendženga|1|Mount Everest má 8 849 m.
+1|10|Který stát má nejvíc časových pásem včetně zámořských území?|Rusko|USA|Francie|2|Francie jich má 12, Rusko 11.
+1|10|Který je největší ostrov světa?|Grónsko|Madagaskar|Borneo|0|Grónsko má přes 2 miliony km².
+1|15|Která africká země má největší rozlohu?|Alžírsko|DR Kongo|Súdán|0|Po odtržení Jižního Súdánu (2011) je největší Alžírsko.
+1|15|Které jezero je nejhlubší na světě?|Tanganika|Bajkal|Superior|1|Bajkal je hluboký přes 1 600 m a drží pětinu světové sladké vody.
+2|5|V kterém roce proběhla Sametová revoluce?|1968|1989|1993|1|Listopad 1989 ukončil vládu KSČ.
+2|5|Kdo byl prvním československým prezidentem?|T. G. Masaryk|Edvard Beneš|Klement Gottwald|0|Masaryk byl zvolen v roce 1918.
+2|10|Jak dlouho trvala stoletá válka?|100 let|116 let|87 let|1|Trvala od 1337 do 1453, tedy 116 let.
+2|10|Kdo byl první člověk ve vesmíru?|Neil Armstrong|Jurij Gagarin|Alan Shepard|1|Gagarin obletěl Zemi 12. dubna 1961.
+2|15|Kdy se konala bitva na Bílé hoře?|1526|1620|1648|1|8. listopadu 1620, porážka stavovského vojska.
+2|15|Jak dlouho stála Berlínská zeď (1961–1989)?|28 let|40 let|18 let|0|Od 13. 8. 1961 do 9. 11. 1989 to bylo asi 28 let.
+3|5|Který znak mají čtyři propojené kruhy?|BMW|Audi|Škoda|1|Kruhy symbolizují čtyři firmy sloučené do Auto Union.
+3|5|Co znamená ABS v autě?|Protiblokovací brzdový systém|Automatické řazení převodů|Asistent bočního sklonu|0|ABS brání zablokování kol při brzdění.
+3|10|Který motor zapaluje směs bez svíčky, samotným stlačením?|Benzinový|Dieselový|Wankelův|1|Vznětový motor zapaluje palivo vysokou teplotou stlačeného vzduchu.
+3|10|Co označuje číslo 16 v pneumatice 205/55 R16?|Šířku v cm|Průměr ráfku v palcích|Index rychlosti|1|R16 znamená ráfek o průměru 16 palců.
+3|15|Která firma vyrobila první sériové auto s Wankelovým motorem (1964)?|Mazda|NSU|Citroën|1|NSU Spider byl první, Mazda ho pak proslavila.
+3|15|Jak se jmenuje čtyřdobý oběh benzinového motoru?|Dieselův|Ottův|Stirlingův|1|Nikolaus Otto jej sestrojil v roce 1876.
+4|5|Který způsob antikoncepce zároveň chrání před pohlavně přenosnými infekcemi?|Tabletky|Kondom|Nitroděložní tělísko|1|Pouze bariérová ochrana snižuje riziko přenosu infekcí.
+4|5|Jaká zkratka označuje virus způsobující AIDS?|HPV|HIV|HSV|1|HIV napadá imunitní systém.
+4|10|Proti kterému viru existuje očkování snižující riziko rakoviny děložního čípku?|HPV|HIV|CMV|0|Očkování proti HPV hradí v ČR pojišťovna dětem od 11 let.
+4|10|Jak účinný je správně používaný kondom proti početí?|Kolem 98 %|Kolem 50 %|Kolem 70 %|0|Při dokonalém použití asi 98 %, v praxi o něco méně.
+4|15|Jaký je věk souhlasu s pohlavním stykem v ČR?|15 let|16 let|18 let|0|V ČR je hranice 15 let.
+4|15|Která bakteriální infekce se léčí antibiotiky, ale často probíhá bez příznaků?|Chlamydie|HIV|Herpes|0|Neléčená chlamydie může vést k neplodnosti, proto jsou důležité testy.
+5|5|Co znamená zkratka CPU?|Procesor|Grafická karta|Operační paměť|0|CPU je centrální procesorová jednotka.
+5|5|Kolik bitů má jeden bajt?|4|8|16|1|1 bajt = 8 bitů.
+5|10|Kolik je binární číslo 1010 v desítkové soustavě?|8|10|12|1|8 + 2 = 10.
+5|10|Co znamená S v HTTPS?|Secure, tedy šifrované spojení|Server|Speed|0|HTTPS šifruje komunikaci pomocí TLS.
+5|15|Jaká je časová složitost binárního vyhledávání?|O(n)|O(log n)|O(n²)|1|Každý krok půlí prohledávaný interval.
+5|15|Který jazyk vytvořil Guido van Rossum?|Python|Java|Perl|0|Python vznikl v roce 1991.
+6|5|Který prvek má značku Au?|Stříbro|Zlato|Hliník|1|Au pochází z latinského aurum.
+6|5|Která planeta je největší ve Sluneční soustavě?|Saturn|Jupiter|Neptun|1|Jupiter by pojal přes 1 300 Zemí.
+6|10|Který orgán vyrábí inzulín?|Játra|Slinivka břišní|Ledviny|1|Inzulín tvoří beta buňky slinivky.
+6|10|Kdo namaloval Monu Lisu?|Michelangelo|Leonardo da Vinci|Rafael|1|Obraz vznikl na počátku 16. století.
+6|15|Kolik chromozomů má člověk?|44|46|48|1|23 párů, tedy 46 chromozomů.
+6|15|Jaká je rychlost světla ve vakuu?|300 000 km/s|30 000 km/s|3 000 000 km/s|0|Přesně 299 792 458 m/s.
+7|5|Máš 3 jablka a vezmeš si 2. Kolik jich máš ty?|2|1|3|0|Ty máš ta, která sis vzal.
+7|5|Lékař ti dá 3 tablety a řekne, ať bereš jednu každou půlhodinu. Za jak dlouho je spolkneš?|Za 1 hodinu|Za 1,5 hodiny|Za 3 hodiny|0|První hned, druhá po 30 min, třetí po 60 min.
+7|10|Co přijde dál: 2, 4, 8, 16, …?|24|32|30|1|Každé číslo je dvojnásobkem předchozího.
+7|10|Jak dlouho se vaří 3 vejce, když jedno trvá 6 minut?|18 minut|6 minut|9 minut|1|Vaří se současně v jednom hrnci.
+7|15|Otec je 4× starší než syn, za 20 let bude jen 2× starší. Kolik je synovi?|5|10|8|1|Syn 10, otec 40; za 20 let 30 a 60.
+7|15|V místnosti je 5 lidí a každý si podá ruku s každým. Kolik je podání rukou?|10|20|25|0|5·4/2 = 10.
+8|5|Kdo režíroval filmovou trilogii Pán prstenů?|Peter Jackson|Steven Spielberg|George Lucas|0|Trilogie vznikla v letech 2001–2003.
+8|5|Kdo zpívá píseň Shape of You?|Ed Sheeran|Justin Bieber|Sam Smith|0|Píseň vyšla v roce 2017.
+8|10|Jak se jmenuje učitel chemie v seriálu Perníkový táta (Breaking Bad)?|Walter White|Jesse Pinkman|Saul Goodman|0|Walter White se promění v drogového výrobce Heisenberga.
+8|10|Která kapela vydala album The Dark Side of the Moon?|Pink Floyd|Led Zeppelin|Queen|0|Album z roku 1973 bylo v žebříčcích přes 900 týdnů.
+8|15|Kdo režíroval film Pulp Fiction?|Quentin Tarantino|Martin Scorsese|Guy Ritchie|0|Film vyšel v roce 1994.
+8|15|Který film byl prvním neanglicky mluveným držitelem Oscara za nejlepší film?|Parazit|Joker|1917|0|Jihokorejský Parazit uspěl v roce 2020.
+9|5|Kolik srdcí má chobotnice?|1|3|8|1|Dvě pumpují krev do žaber, jedno do těla.
+9|5|Která zvířata mají otisky prstů podobné lidským?|Koaly|Psi|Kočky|0|Otisky koal se od lidských téměř nedají rozeznat.
+9|10|Který je nejmenší stát světa?|Monako|Vatikán|San Marino|1|Vatikán má asi 0,44 km².
+9|10|Co platí o medu?|Prakticky se nekazí|Po roce je jedovatý|Musí se skladovat v lednici|0|Med z egyptských hrobek byl po tisících letech stále jedlý.
+9|15|Za jak dlouho dorazí světlo ze Slunce na Zemi?|Asi 8 minut|Asi 8 sekund|Asi 8 hodin|0|Je to zhruba 8 minut a 20 sekund.
+9|15|Který drobný živočich přežil i vakuum vesmíru?|Želvuška|Mravenec|Moucha|0|Želvušky přežily pokus na oběžné dráze v roce 2007.`;
+const COL=["#e74c3c","#3498db","#2ecc71","#f39c12","#9b59b6","#1abc9c"],D={n:3,names:[],cols:COL,kat:["Elektrotechnika","Zeměpis","Historie","Automotive","Informatika","Všeobecný přehled"],lim:30,snd:true,vol:.6,steal:true,secret:true,jok:true,opts:true,start:"r"};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// Starší BANK od téhož autora a doplnění pro další herní typy.
+const LEGACY_IDS={"1":"l001","2":"l002","3":"l003","4":"l004","5":"l005","6":"l006","7":"l007","8":"l008","9":"l009","10":"l010","11":"b4","12":"l012","13":"l013","14":"l014","15":"l015","16":"l016","17":"l017","18":"l018","19":"l019","20":"b6","21":"l021","22":"l022","23":"l023","24":"l024","25":"l025","26":"l026","27":"l027","28":"l028","29":"l029","30":"l030","31":"l031","32":"b13","33":"l033","34":"l034","35":"l035","36":"l036","37":"l037","38":"b16","39":"l039","40":"l040","41":"l041","42":"l042","43":"l043","44":"l044","45":"l045","46":"b19","47":"l047","48":"l048","49":"l049","50":"l050","51":"l051","52":"l052","53":"l053","54":"l054","55":"l055","56":"l056","57":"l057","58":"l058","59":"l059","60":"l060","61":"b24","62":"l062","63":"l063","64":"l064","65":"l065","66":"l066","67":"l067","68":"b26","69":"l069","70":"l070","71":"l071","72":"l072","73":"l073","74":"l074","75":"l075","76":"b31","77":"b30","78":"l078","79":"l079","80":"l080","81":"b32","82":"l082","83":"l083","84":"l084","85":"l085","86":"l086","87":"l087","88":"l088","89":"b34","90":"l090","91":"l091","92":"l092","93":"l093","94":"l094","95":"l095","96":"l096","97":"l097","98":"l098","99":"b38","100":"l100","101":"l101","102":"l102","103":"l103","104":"l104","105":"l105","106":"l106","107":"l107","108":"l108","109":"l109","110":"l110","111":"l111","112":"b43","113":"l113","114":"l114","115":"l115","116":"l116","117":"l117","118":"l118","119":"l119","120":"l120"};
+const LEGACY_BANK = [
+  {"id":"l001","kat":"Elektrotechnika","b":5,"typ":"abc","q":"V jaké jednotce se měří elektrický odpor?","o":["Ohm","Volt","Watt"],"s":0,"v":""},
+  {"id":"l002","kat":"Elektrotechnika","b":5,"typ":"abc","q":"Který přístroj měří elektrický proud?","o":["Ampérmetr","Voltmetr","Ohmmetr"],"s":0,"v":""},
+  {"id":"l003","kat":"Elektrotechnika","b":5,"typ":"abc","q":"Jakou značkou se obvykle označuje elektrický proud?","o":["I","U","R"],"s":0,"v":""},
+  {"id":"l004","kat":"Elektrotechnika","b":5,"typ":"abc","q":"Co označuje zkratka LED?","o":["Světelnou diodu","Lineární elektrický dělič","Elektrickou pojistku"],"s":0,"v":""},
+  {"id":"l005","kat":"Elektrotechnika","b":5,"typ":"abc","q":"Který materiál je dobrý elektrický izolant?","o":["Sklo","Měď","Hliník"],"s":0,"v":""},
+  {"id":"l006","kat":"Elektrotechnika","b":10,"typ":"abc","q":"Jaký proud protéká odporem 6 Ω při napětí 12 V?","o":["2 A","6 A","72 A"],"s":0,"v":""},
+  {"id":"l007","kat":"Elektrotechnika","b":10,"typ":"abc","q":"Jaký výkon má spotřebič při napětí 12 V a proudu 3 A?","o":["36 W","4 W","15 W"],"s":0,"v":""},
+  {"id":"l008","kat":"Elektrotechnika","b":10,"typ":"abc","q":"Jaký je výsledný odpor dvou rezistorů 100 Ω zapojených sériově?","o":["200 Ω","50 Ω","100 Ω"],"s":0,"v":""},
+  {"id":"l009","kat":"Elektrotechnika","b":10,"typ":"abc","q":"Která součástka ukládá energii v elektrickém poli?","o":["Kondenzátor","Cívka","Rezistor"],"s":0,"v":""},
+  {"id":"l010","kat":"Elektrotechnika","b":10,"typ":"abc","q":"Jaká je perioda střídavého proudu o frekvenci 50 Hz?","o":["20 ms","50 ms","5 ms"],"s":0,"v":""},
+  {"id":"l012","kat":"Elektrotechnika","b":15,"typ":"abc","q":"Jaký je odpor paralelně zapojených rezistorů 100 Ω a 300 Ω?","o":["75 Ω","200 Ω","400 Ω"],"s":0,"v":""},
+  {"id":"l013","kat":"Elektrotechnika","b":15,"typ":"abc","q":"Jaký proud ideálně protéká LED s úbytkem 2 V a sériovým odporem 300 Ω při napájení 5 V?","o":["10 mA","16,7 mA","6,7 mA"],"s":0,"v":""},
+  {"id":"l014","kat":"Elektrotechnika","b":15,"typ":"abc","q":"Jaký je účiník ideální cívky v sinusovém střídavém obvodu?","o":["0","0,5","1"],"s":0,"v":""},
+  {"id":"l015","kat":"Elektrotechnika","b":15,"typ":"abc","q":"Jaké sekundární napětí má ideální transformátor s 1000 primárními a 100 sekundárními závity při vstupu 230 V?","o":["23 V","2300 V","115 V"],"s":0,"v":""},
+  {"id":"l016","kat":"Zeměpis","b":5,"typ":"abc","q":"Jaké je hlavní město Kanady?","o":["Ottawa","Toronto","Vancouver"],"s":0,"v":""},
+  {"id":"l017","kat":"Zeměpis","b":5,"typ":"abc","q":"Který oceán je největší?","o":["Tichý","Atlantský","Indický"],"s":0,"v":""},
+  {"id":"l018","kat":"Zeměpis","b":5,"typ":"abc","q":"Která řeka protéká Českými Budějovicemi?","o":["Vltava","Labe","Morava"],"s":0,"v":""},
+  {"id":"l019","kat":"Zeměpis","b":5,"typ":"abc","q":"Na kterém kontinentu leží Keňa?","o":["Afrika","Asie","Jižní Amerika"],"s":0,"v":""},
+  {"id":"l021","kat":"Zeměpis","b":10,"typ":"abc","q":"Který stát má podle běžně uváděných údajů nejdelší pobřeží světa?","o":["Kanada","Rusko","Austrálie"],"s":0,"v":""},
+  {"id":"l022","kat":"Zeměpis","b":10,"typ":"abc","q":"Který průliv odděluje Evropu a Afriku u Španělska?","o":["Gibraltarský","Beringův","Bospor"],"s":0,"v":""},
+  {"id":"l023","kat":"Zeměpis","b":10,"typ":"abc","q":"Která země má hlavní město Ljubljana?","o":["Slovinsko","Slovensko","Chorvatsko"],"s":0,"v":""},
+  {"id":"l024","kat":"Zeměpis","b":10,"typ":"abc","q":"Do kterého moře ústí Labe?","o":["Severního","Baltského","Černého"],"s":0,"v":""},
+  {"id":"l025","kat":"Zeměpis","b":10,"typ":"abc","q":"Která z těchto zemí nemá přístup k moři?","o":["Bolívie","Peru","Ekvádor"],"s":0,"v":""},
+  {"id":"l026","kat":"Zeměpis","b":15,"typ":"abc","q":"Které dva jihoamerické státy nesousedí s Brazílií?","o":["Chile a Ekvádor","Peru a Chile","Bolívie a Ekvádor"],"s":0,"v":""},
+  {"id":"l027","kat":"Zeměpis","b":15,"typ":"abc","q":"Které moře nemá pevninské pobřeží?","o":["Sargasové","Kaspické","Rudé"],"s":0,"v":""},
+  {"id":"l028","kat":"Zeměpis","b":15,"typ":"abc","q":"Který stát je celý obklopen Jihoafrickou republikou?","o":["Lesotho","Eswatini","Botswana"],"s":0,"v":""},
+  {"id":"l029","kat":"Zeměpis","b":15,"typ":"abc","q":"Která řeka protéká Bagdádem?","o":["Tigris","Eufrat","Jordán"],"s":0,"v":""},
+  {"id":"l030","kat":"Zeměpis","b":15,"typ":"abc","q":"Který průliv odděluje Tasmánii od australské pevniny?","o":["Bassův","Torresův","Cookův"],"s":0,"v":""},
+  {"id":"l031","kat":"Historie","b":5,"typ":"abc","q":"Ve kterém roce vzniklo Československo?","o":["1918","1920","1938"],"s":0,"v":""},
+  {"id":"l033","kat":"Historie","b":5,"typ":"abc","q":"Ve kterém roce padla Berlínská zeď?","o":["1989","1968","1993"],"s":0,"v":""},
+  {"id":"l034","kat":"Historie","b":5,"typ":"abc","q":"Kdo byl nazýván Otcem vlasti?","o":["Karel IV.","Václav IV.","Přemysl Otakar II."],"s":0,"v":""},
+  {"id":"l035","kat":"Historie","b":5,"typ":"abc","q":"Ve kterém roce skončila druhá světová válka v Evropě?","o":["1945","1944","1948"],"s":0,"v":""},
+  {"id":"l036","kat":"Historie","b":10,"typ":"abc","q":"Kdo byl posledním československým prezidentem?","o":["Václav Havel","Gustáv Husák","Václav Klaus"],"s":0,"v":""},
+  {"id":"l037","kat":"Historie","b":10,"typ":"abc","q":"Kde byl roku 1415 upálen Jan Hus?","o":["Kostnice","Praha","Řím"],"s":0,"v":""},
+  {"id":"l039","kat":"Historie","b":10,"typ":"abc","q":"Která říše postavila Koloseum?","o":["Římská","Perská","Byzantská"],"s":0,"v":""},
+  {"id":"l040","kat":"Historie","b":10,"typ":"abc","q":"Do které oblasti doplul Kryštof Kolumbus při své první výpravě roku 1492?","o":["Karibik","Indie","Austrálie"],"s":0,"v":""},
+  {"id":"l041","kat":"Historie","b":15,"typ":"abc","q":"Ve kterém roce proběhla pražská defenestrace, která zahájila české stavovské povstání?","o":["1618","1419","1648"],"s":0,"v":""},
+  {"id":"l042","kat":"Historie","b":15,"typ":"abc","q":"Kterým mírem skončila třicetiletá válka?","o":["Vestfálským","Versailleským","Augsburským"],"s":0,"v":""},
+  {"id":"l043","kat":"Historie","b":15,"typ":"abc","q":"Který český král zemřel roku 1278 na Moravském poli?","o":["Přemysl Otakar II.","Václav II.","Jan Lucemburský"],"s":0,"v":""},
+  {"id":"l044","kat":"Historie","b":15,"typ":"abc","q":"Ve kterém roce vzniklo Rakousko-Uhersko?","o":["1867","1848","1914"],"s":0,"v":""},
+  {"id":"l045","kat":"Historie","b":15,"typ":"abc","q":"Kdo byl prvním císařem sjednoceného Německého císařství roku 1871?","o":["Vilém I.","Otto von Bismarck","František Josef I."],"s":0,"v":""},
+  {"id":"l047","kat":"Automotive","b":5,"typ":"abc","q":"Jaké palivo běžně používá vznětový motor?","o":["Naftu","Benzín","Ethanol E85"],"s":0,"v":""},
+  {"id":"l048","kat":"Automotive","b":5,"typ":"abc","q":"K čemu slouží alternátor?","o":["K výrobě elektrické energie","K chlazení brzd","K mazání převodovky"],"s":0,"v":""},
+  {"id":"l049","kat":"Automotive","b":5,"typ":"abc","q":"Jaký význam má kontrolka olejničky svítící červeně při chodu motoru?","o":["Varování před problémem s tlakem oleje","Nízký tlak v pneumatikách","Zapnutá dálková světla"],"s":0,"v":""},
+  {"id":"l050","kat":"Automotive","b":5,"typ":"abc","q":"Která česká automobilka vyrábí model Octavia?","o":["Škoda","Tatra","Praga"],"s":0,"v":""},
+  {"id":"l051","kat":"Automotive","b":10,"typ":"abc","q":"Jaké je pořadí dob čtyřdobého zážehového motoru?","o":["Sání, komprese, expanze, výfuk","Sání, výfuk, komprese, expanze","Komprese, výfuk, sání, expanze"],"s":0,"v":""},
+  {"id":"l052","kat":"Automotive","b":10,"typ":"abc","q":"K čemu slouží diferenciál?","o":["Umožňuje kolům nápravy rozdílné otáčky","Zvyšuje napětí baterie","Mění složení paliva"],"s":0,"v":""},
+  {"id":"l053","kat":"Automotive","b":10,"typ":"abc","q":"Co označuje číslo 205 na pneumatice 205/55 R16?","o":["Jmenovitou šířku v mm","Průměr ráfku v mm","Maximální rychlost v km/h"],"s":0,"v":""},
+  {"id":"l054","kat":"Automotive","b":10,"typ":"abc","q":"Co odstraňuje filtr DPF z výfukových plynů?","o":["Pevné částice","Kyslík","Vodní páru"],"s":0,"v":""},
+  {"id":"l055","kat":"Automotive","b":10,"typ":"abc","q":"Co znamená zkratka FWD?","o":["Pohon předních kol","Pohon všech kol","Pohon zadních kol"],"s":0,"v":""},
+  {"id":"l056","kat":"Automotive","b":15,"typ":"abc","q":"Jaký je zdvihový objem čtyřválce, pokud na jeden válec připadá 0,5 l?","o":["2 l","1,5 l","2,5 l"],"s":0,"v":""},
+  {"id":"l057","kat":"Automotive","b":15,"typ":"abc","q":"K čemu slouží mezichladič (intercooler)?","o":["Ochladit stlačený nasávaný vzduch","Ochladit brzdovou kapalinu","Zahřát motorový olej"],"s":0,"v":""},
+  {"id":"l058","kat":"Automotive","b":15,"typ":"abc","q":"Co vyjadřuje oktanové číslo benzínu?","o":["Odolnost proti klepání motoru","Obsah síry","Hustotu paliva"],"s":0,"v":""},
+  {"id":"l059","kat":"Automotive","b":15,"typ":"abc","q":"Jaký je výkon při točivém momentu 100 Nm a 3000 ot/min (přibližně)?","o":["31,4 kW","3,14 kW","300 kW"],"s":0,"v":""},
+  {"id":"l060","kat":"Automotive","b":15,"typ":"abc","q":"Jaká lambda odpovídá stechiometrickému poměru vzduchu a paliva?","o":["1","0","14,7"],"s":0,"v":""},
+  {"id":"l062","kat":"Sexuální výchova","b":5,"typ":"abc","q":"Může člověk souhlas s intimním kontaktem kdykoli odvolat?","o":["Ano","Ne","Jen písemně"],"s":0,"v":""},
+  {"id":"l063","kat":"Sexuální výchova","b":5,"typ":"abc","q":"Jak se nazývají ženské pohlavní buňky?","o":["Vajíčka","Spermie","Destičky"],"s":0,"v":""},
+  {"id":"l064","kat":"Sexuální výchova","b":5,"typ":"abc","q":"Může být pohlavně přenosná infekce bez příznaků?","o":["Ano","Ne","Pouze jeden den"],"s":0,"v":""},
+  {"id":"l065","kat":"Sexuální výchova","b":5,"typ":"abc","q":"Přenáší se HIV běžným podáním ruky?","o":["Ne","Ano","Pouze v zimě"],"s":0,"v":""},
+  {"id":"l066","kat":"Sexuální výchova","b":10,"typ":"abc","q":"Kde nejčastěji dochází k oplodnění vajíčka?","o":["Ve vejcovodu","V děloze","Ve vaječníku"],"s":0,"v":""},
+  {"id":"l067","kat":"Sexuální výchova","b":10,"typ":"abc","q":"Jaký hormon zachycuje běžný těhotenský test?","o":["hCG","Testosteron","Inzulin"],"s":0,"v":""},
+  {"id":"l069","kat":"Sexuální výchova","b":10,"typ":"abc","q":"Chrání hormonální antikoncepce před pohlavně přenosnými infekcemi?","o":["Ne","Ano, před všemi","Ano, pouze před HIV"],"s":0,"v":""},
+  {"id":"l070","kat":"Sexuální výchova","b":10,"typ":"abc","q":"Jak se nazývá uvolnění vajíčka z vaječníku?","o":["Ovulace","Menstruace","Implantace"],"s":0,"v":""},
+  {"id":"l071","kat":"Sexuální výchova","b":15,"typ":"abc","q":"Kolik chromozomů má obvykle lidská pohlavní buňka?","o":["23","46","44"],"s":0,"v":""},
+  {"id":"l072","kat":"Sexuální výchova","b":15,"typ":"abc","q":"Který z těchto původců infekce je bakterie?","o":["Chlamydia trachomatis","HIV","HPV"],"s":0,"v":""},
+  {"id":"l073","kat":"Sexuální výchova","b":15,"typ":"abc","q":"Který hormon vyvolává ovulaci svým výrazným vzestupem?","o":["LH","Inzulin","Melatonin"],"s":0,"v":""},
+  {"id":"l074","kat":"Sexuální výchova","b":15,"typ":"abc","q":"Co znamená zkratka PrEP v prevenci HIV?","o":["Preexpoziční profylaxe","Postexpoziční test","Preventivní očkování"],"s":0,"v":""},
+  {"id":"l075","kat":"Sexuální výchova","b":15,"typ":"abc","q":"Kde se vytváří většina progesteronu bezprostředně po ovulaci?","o":["Ve žlutém tělísku","V hypofýze","V děložním hrdle"],"s":0,"v":""},
+  {"id":"l078","kat":"Informatika","b":5,"typ":"abc","q":"K čemu slouží RAM?","o":["K dočasnému uložení pracovních dat","K trvalému napájení","K chlazení procesoru"],"s":0,"v":""},
+  {"id":"l079","kat":"Informatika","b":5,"typ":"abc","q":"Který formát je běžně určen pro obrázky?","o":["PNG","MP3","EXE"],"s":0,"v":""},
+  {"id":"l080","kat":"Informatika","b":5,"typ":"abc","q":"Co se obvykle provede zkratkou Ctrl+Z?","o":["Vrátí poslední akci","Uloží soubor","Zkopíruje text"],"s":0,"v":""},
+  {"id":"l082","kat":"Informatika","b":10,"typ":"abc","q":"Kolik různých kombinací lze uložit do 8 bitů?","o":["256","255","128"],"s":0,"v":""},
+  {"id":"l083","kat":"Informatika","b":10,"typ":"abc","q":"K čemu slouží DNS?","o":["Překládá doménová jména na údaje jako IP adresy","Komprimuje obrázky","Napájí server"],"s":0,"v":""},
+  {"id":"l084","kat":"Informatika","b":10,"typ":"abc","q":"Kolik bitů má IPv4 adresa?","o":["32","64","128"],"s":0,"v":""},
+  {"id":"l085","kat":"Informatika","b":10,"typ":"abc","q":"Který logický člen dává 1 právě tehdy, když jsou dva vstupy různé?","o":["XOR","AND","NOR"],"s":0,"v":""},
+  {"id":"l086","kat":"Informatika","b":15,"typ":"abc","q":"Jaká je desítková hodnota hexadecimálního FF?","o":["255","256","240"],"s":0,"v":""},
+  {"id":"l087","kat":"Informatika","b":15,"typ":"abc","q":"Kolik bajtů má jeden KiB?","o":["1024","1000","2048"],"s":0,"v":""},
+  {"id":"l088","kat":"Informatika","b":15,"typ":"abc","q":"Jaká je nejvyšší hodnota 16bitového celého čísla bez znaménka?","o":["65535","65536","32767"],"s":0,"v":""},
+  {"id":"l090","kat":"Informatika","b":15,"typ":"abc","q":"Který protokol přidává spolehlivý přenos s řízením pořadí segmentů nad IP?","o":["TCP","UDP","ARP"],"s":0,"v":""},
+  {"id":"l091","kat":"Všeobecný přehled","b":5,"typ":"abc","q":"Která společnost vyrábí iPhone?","o":["Apple","Samsung","Microsoft"],"s":0,"v":""},
+  {"id":"l092","kat":"Všeobecný přehled","b":5,"typ":"abc","q":"Kolik hráčů jednoho týmu nastupuje na začátku běžného fotbalového zápasu?","o":["11","10","12"],"s":0,"v":""},
+  {"id":"l093","kat":"Všeobecný přehled","b":5,"typ":"abc","q":"Jaká je chemická značka kyslíku?","o":["O","K","Ox"],"s":0,"v":""},
+  {"id":"l094","kat":"Všeobecný přehled","b":5,"typ":"abc","q":"Kdo napsal divadelní hru R.U.R.?","o":["Karel Čapek","Jan Neruda","Božena Němcová"],"s":0,"v":""},
+  {"id":"l095","kat":"Všeobecný přehled","b":5,"typ":"abc","q":"Kolik stran má pravidelný šestiúhelník?","o":["6","5","8"],"s":0,"v":""},
+  {"id":"l096","kat":"Všeobecný přehled","b":10,"typ":"abc","q":"Který chemický prvek má značku W?","o":["Wolfram","Vanad","Vodík"],"s":0,"v":""},
+  {"id":"l097","kat":"Všeobecný přehled","b":10,"typ":"abc","q":"Jaká je přibližná rychlost zvuku ve vzduchu při 20 °C?","o":["343 m/s","123 m/s","1200 m/s"],"s":0,"v":""},
+  {"id":"l098","kat":"Všeobecný přehled","b":10,"typ":"abc","q":"Která planeta má nejkratší dobu oběhu kolem Slunce?","o":["Merkur","Venuše","Mars"],"s":0,"v":""},
+  {"id":"l100","kat":"Všeobecný přehled","b":10,"typ":"abc","q":"Jaká je jednotka tlaku v soustavě SI?","o":["Pascal","Joule","Newton"],"s":0,"v":""},
+  {"id":"l101","kat":"Všeobecný přehled","b":15,"typ":"abc","q":"Který fyzikální jev vysvětluje změnu vnímané frekvence sirény pohybujícího se vozidla?","o":["Dopplerův jev","Hallův jev","Fotoelektrický jev"],"s":0,"v":""},
+  {"id":"l102","kat":"Všeobecný přehled","b":15,"typ":"abc","q":"Který prvek má protonové číslo 26?","o":["Železo","Měď","Zinek"],"s":0,"v":""},
+  {"id":"l103","kat":"Všeobecný přehled","b":15,"typ":"abc","q":"Jaký je nejmenší úhel mezi ručičkami hodin ve 3:30?","o":["75°","90°","60°"],"s":0,"v":""},
+  {"id":"l104","kat":"Všeobecný přehled","b":15,"typ":"abc","q":"Jak se nazývá přeměna pevné látky přímo na plyn?","o":["Sublimace","Desublimace","Kondenzace"],"s":0,"v":""},
+  {"id":"l105","kat":"Všeobecný přehled","b":15,"typ":"abc","q":"Který český skladatel napsal operu Rusalka?","o":["Antonín Dvořák","Bedřich Smetana","Leoš Janáček"],"s":0,"v":""},
+  {"id":"l106","kat":"Logika a chytáky","b":5,"typ":"abc","q":"Kolik měsíců v roce má alespoň 28 dní?","o":["12","1","2"],"s":0,"v":""},
+  {"id":"l107","kat":"Logika a chytáky","b":5,"typ":"abc","q":"Co váží více, kilogram železa nebo kilogram peří?","o":["Váží stejně","Železo","Peří"],"s":0,"v":""},
+  {"id":"l108","kat":"Logika a chytáky","b":5,"typ":"abc","q":"Kolik zvířat vzal Mojžíš na archu podle biblického příběhu?","o":["Žádné","Dvě od každého","Sedm od každého"],"s":0,"v":""},
+  {"id":"l109","kat":"Logika a chytáky","b":5,"typ":"abc","q":"Kohout snese vejce na šikmé střeše. Na kterou stranu se skutálí?","o":["Kohout vejce nesnáší","Doleva","Doprava"],"s":0,"v":""},
+  {"id":"l110","kat":"Logika a chytáky","b":5,"typ":"abc","q":"Kolik vajec zbude v košíku, pokud z pěti vajec vezmeš dvě?","o":["3","2","5"],"s":0,"v":""},
+  {"id":"l111","kat":"Logika a chytáky","b":10,"typ":"abc","q":"Předběhneš závodníka na druhém místě. Kolikátý jsi?","o":["Druhý","První","Třetí"],"s":0,"v":""},
+  {"id":"l113","kat":"Logika a chytáky","b":10,"typ":"abc","q":"Kolikrát můžeš odečíst číslo 10 od čísla 100, než už neodečítáš od čísla 100?","o":["Jednou","Desetkrát","Devětkrát"],"s":0,"v":""},
+  {"id":"l114","kat":"Logika a chytáky","b":10,"typ":"abc","q":"Otec má čtyři dcery. Každá má jednoho společného bratra. Kolik má otec dětí?","o":["5","8","4"],"s":0,"v":""},
+  {"id":"l115","kat":"Logika a chytáky","b":10,"typ":"abc","q":"Dvě mince mají celkovou hodnotu 15 Kč. Jedna není pětikoruna. Jaké jsou to mince?","o":["10 Kč a 5 Kč","Dvě desetikoruny","Dvě pětikoruny"],"s":0,"v":""},
+  {"id":"l116","kat":"Logika a chytáky","b":15,"typ":"abc","q":"Tři stejné stroje vyrobí tři součástky za tři minuty. Za jak dlouho vyrobí 100 stejných strojů 100 součástek?","o":["3 minuty","100 minut","9 minut"],"s":0,"v":""},
+  {"id":"l117","kat":"Logika a chytáky","b":15,"typ":"abc","q":"Pálka a míček stojí dohromady 110 Kč. Pálka je o 100 Kč dražší. Kolik stojí míček?","o":["5 Kč","10 Kč","15 Kč"],"s":0,"v":""},
+  {"id":"l118","kat":"Logika a chytáky","b":15,"typ":"abc","q":"Lekníny každý den zdvojnásobí pokrytou plochu. Celý rybník pokryjí 48. den. Kdy pokryly polovinu?","o":["47. den","24. den","46. den"],"s":0,"v":""},
+  {"id":"l119","kat":"Logika a chytáky","b":15,"typ":"abc","q":"Pět koček chytí pět myší za pět minut. Kolik stejně rychlých koček chytí 100 myší za 100 minut?","o":["5","20","100"],"s":0,"v":""},
+  {"id":"l120","kat":"Logika a chytáky","b":15,"typ":"abc","q":"V zásuvce jsou černé a bílé ponožky. Kolik nejméně musíš poslepu vytáhnout, abys zaručeně měl dvě stejné barvy?","o":["3","2","4"],"s":0,"v":""}
+];
+const NEW_BANK = [
+  {"id":"n-ele-odhad","kat":"Elektrotechnika","b":10,"typ":"odhad","q":"Kolik miliampérů protéká rezistorem 4,7 kΩ při napětí 12 V?","s":2.55,"tolerance":0.05,"jednotka":"mA","v":"I = U/R. Dvanáct voltů děleno 4 700 ohmy je přibližně 0,00255 A."},
+  {"id":"n-zem-odhad","kat":"Zeměpis","b":15,"typ":"odhad","q":"Jaký je přibližný obvod Země po rovníku v kilometrech?","s":40075,"tolerance":500,"jednotka":"km","v":"Rovníkový obvod Země je přibližně 40 075 km."},
+  {"id":"n-his-odhad","kat":"Historie","b":10,"typ":"odhad","q":"Ve kterém roce přistála s lidmi na Měsíci mise Apollo 11?","s":1969,"jednotka":"rok","v":"Lunární modul Eagle přistál 20. července 1969."},
+  {"id":"n-auto-pravda","kat":"Automotive","b":5,"typ":"pravda","q":"Elektromotor může při rekuperaci fungovat jako generátor.","s":true,"v":"Při zpomalování lze část pohybové energie vrátit do akumulátoru."},
+  {"id":"n-inf-razeni","kat":"Informatika","b":15,"typ":"razeni","q":"Seřaď kapacity od nejmenší po největší.","polozky":["1 GiB","1 KiB","1 TiB","1 MiB"],"s":[1,3,0,2],"v":"Každá další jednotka v řadě je 1024krát větší."},
+  {"id":"n-vse-otevrena","kat":"Všeobecný přehled","b":10,"typ":"otevrena","q":"Jak se jmenuje přístroj pro měření atmosférického tlaku?","s":"barometr","alternativy":["tlakoměr"],"v":"Klasický rtuťový barometr porovnává tlak atmosféry s tlakem sloupce rtuti."},
+  {"id":"n-hud-5","kat":"Hudba","b":5,"typ":"abc","q":"Který z těchto nástrojů patří mezi smyčcové?","o":["Příčná flétna","Viola","Hoboj"],"s":1,"v":"Viola je větší než housle a zní níže."},
+  {"id":"n-hud-10","kat":"Hudba","b":10,"typ":"otevrena","q":"Jak se označuje vzdálenost mezi dvěma tóny se stejným názvem, z nichž vyšší má dvojnásobnou frekvenci?","s":"oktáva","v":"Poměr frekvencí tónů vzdálených o oktávu je 2 : 1."},
+  {"id":"n-hud-15","kat":"Hudba","b":15,"typ":"odhad","q":"Jaká je standardní frekvence komorního a¹ v hertzech?","s":440,"jednotka":"Hz","v":"Jako referenční výška komorního a se běžně používá 440 Hz."},
+  {"id":"n-sport-5","kat":"Sport","b":5,"typ":"abc","q":"V jakém sportu se hraje s pukem na ledě?","o":["Lední hokej","Florbal","Pozemní hokej"],"s":0,"v":"Puk v ledním hokeji je plochý kotouč."},
+  {"id":"n-sport-10","kat":"Sport","b":10,"typ":"odhad","q":"Kolik metrů měří oficiální maratonská trať?","s":42195,"tolerance":100,"jednotka":"m","v":"Maraton měří 42 km a 195 m."},
+  {"id":"n-sport-15","kat":"Sport","b":15,"typ":"abc","q":"Jaké jsou tři disciplíny olympijského triatlonu v pořadí závodu?","o":["Běh, plavání, jízda na kole","Plavání, jízda na kole, běh","Jízda na kole, plavání, běh"],"s":1,"v":"Závod začíná plaváním a končí během."},
+  {"id":"n-ved-5","kat":"Věda a technika","b":5,"typ":"pravda","q":"Zvuk se ve vakuu nemůže šířit jako mechanické vlnění.","s":true,"v":"Zvuk potřebuje látkové prostředí."},
+  {"id":"n-ved-10","kat":"Věda a technika","b":10,"typ":"otevrena","q":"Jak se nazývá přeměna plynu přímo na pevnou látku?","s":"desublimace","alternativy":["depozice"],"v":"Příkladem desublimace je vznik jinovatky z vodní páry."},
+  {"id":"n-ved-15","kat":"Věda a technika","b":15,"typ":"odhad","q":"Jaká je průměrná vzdálenost středu Měsíce od středu Země v kilometrech?","s":384400,"tolerance":5000,"jednotka":"km","v":"Vzdálenost se během oběhu mění. Často uváděný průměr je přibližně 384 400 km."},
+  {"id":"n-cr-5","kat":"Česká republika","b":5,"typ":"abc","q":"Ve kterém městě sídlí Ústavní soud České republiky?","o":["Praha","Olomouc","Brno"],"s":2,"v":"Ústavní soud sídlí v Brně."},
+  {"id":"n-cr-10","kat":"Česká republika","b":10,"typ":"otevrena","q":"Jak se jmenuje česká přehrada na Vltavě s největší rozlohou vodní plochy?","s":"Lipno","alternativy":["Lipno I","Lipenská přehrada"],"v":"Vodní nádrž Lipno I leží na horním toku Vltavy."},
+  {"id":"n-cr-15","kat":"Česká republika","b":15,"typ":"odhad","q":"Jakou rozlohu má Česko v kilometrech čtverečních?","s":78871,"tolerance":500,"jednotka":"km²","v":"Rozloha Česka je přibližně 78,9 tisíce km²."}
+];
+const SAMPLE={"version":1,"questions":[{"id":"vzor-abc","kat":"Informatika","b":5,"typ":"abc","q":"Který protokol běžně přenáší odeslané e-maily mezi poštovními servery?","o":["FTP","DNS","SMTP"],"s":2,"v":"SMTP slouží k odesílání a předávání e-mailů."},{"id":"vzor-text","kat":"Česká republika","b":10,"typ":"otevrena","q":"Kdo je autorem divadelní hry Bílá nemoc?","s":"Karel Čapek","alternativy":["Čapek"],"v":"Hra měla premiéru v roce 1937."},{"id":"vzor-pravda","kat":"Automotive","b":5,"typ":"pravda","q":"Čtyřdobý motor dokončí pracovní cyklus během jedné otáčky klikové hřídele.","s":false,"v":"Potřebuje dvě otáčky klikové hřídele."},{"id":"vzor-odhad","kat":"Věda a technika","b":15,"typ":"odhad","q":"Na kolika kelvinech je přesně 0 °C?","s":273.15,"tolerance":0.1,"jednotka":"K","v":"Teplota v kelvinech je o 273,15 vyšší než číselná hodnota ve stupních Celsia."},{"id":"vzor-obrazek","kat":"Česká republika","b":5,"typ":"obrazek","q":"Kterému státu patří tato vlajka? Má bílý a červený pruh a modrý klín od žerdi.","img":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20200%22%20width%3D%22300%22%20height%3D%22200%22%3E%3Crect%20width%3D%22300%22%20height%3D%22200%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20y%3D%22100%22%20width%3D%22300%22%20height%3D%22100%22%20fill%3D%22%23d7141a%22%2F%3E%3Cpath%20d%3D%22M0%200%20L150%20100%20L0%20200%20Z%22%20fill%3D%22%2311457e%22%2F%3E%3C%2Fsvg%3E","alt":"Bílý pruh nad červeným, modrý klín vlevo","o":["Česko","Polsko","Rakousko"],"s":0,"v":"Modrý klín odlišuje českou vlajku od polské."},{"id":"vzor-zvuk","kat":"Hudba","b":10,"typ":"zvuk","q":"Pusť ukázku. Jde o jeden souvislý tón, nebo o střídání dvou různých tónů?","audio":"data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgIGCg4KAfXp4eHqAhYuOjomBeXBsbHN9iZSampKEdmhgYWp6i5ymppuJdGBVVGB1jKOwsKONdV5RUFxxiqGvsaaQeGFST1luh56usaeTe2NTT1hrg5yssamWfmZUT1ZogJmrsquZgGhWT1Rmfpapsaycg2tYT1Nje5Onsa6eh25ZT1JheJCmsa+hinFcUFFedY2jsLCjjXReUFBccoqhr7ClkHdgUU9ab4efrrGnk3piU09YbIScrbGplX1lVE9WaYGaq7GrmIBoVU9VZn+XqrGsm4NrV09TZHyUqLGtnoZtWU9SYXmRprGvoIlwW1BRX3aOpLCwooxzXVBQXXOLoq+wpI92X1FPWnCIn66xp5J5YlJPWW2Fna2xqJV9ZFRPV2qCmqyxqpiAZ1VOVWeAmKqxrJqCaldPVGR9laixrZ2FbVlPUmJ5kqexrp+IcFpPUV92j6Swr6KLc11QUF1zjKKwsKSOdl9RUFtwiaCvsaaReWFST1lthp6tsaiUfGRTT1drg5ussaqXf2ZVT1VogJirsauagWlWT1RlfZWpsa2chGxYT1NiepOnsa6fh29aT1Fgd5ClsK+hinJcUFBedI2jsLCjjXVeUVBccYqhr7GmkHhhUk9ZboeerrGnk3tjU09Ya4OcrLGpln5mVE9WaICZq7KrmYBoVk9UZn6WqbGsnINrWE9TY3uTp7GunoduWU9SYXiQprGvoYpxXFBRXnWNo7Cwo410XlBQXHKKoa+wpZB3YFFPWm+Hn66xp5N6YlNPWGyEnK2xqZV9ZVRPVmmBmquxq5iAaFVPVWZ/l6qxrJuDa1dPU2R8lKixrZ6GbVlPUmF5kaaxr6CJcFtQUV92jqSwsKKMc11QUF1zi6KvsKSPdl9RT1pwiJ+usaeSeWJST1lthZ2tsaiVfWRUT1dqgpqssaqYgGdVTlVngJiqsayagmpXT1RkfZWosa2dhW1ZT1JieZKnsa6fiHBaT1Ffdo+ksK+ii3NdUFBdc4yisLCkjnZfUVBbcImgr7GmkXlhUk9ZbYaerbGolHxkU09Xa4ObrLGql39mVU9VaICYq7GrmoFpVk9UZX2VqbGtnIRsWE9TYnqTp7Gun4dvWk9RYHeQpbCvoYpyXFBQXnSNo7Cwo411XlFQXHGKoa+xppB4YVJPWW6Hnq6xp5N7Y1NPWGuDnKyxqZZ+ZlRPVmiAmauyq5mAaFZPVGZ+lqmxrJyDa1hPU2N7k6exrp6HbllPUmF4kKaxr6GKcVxQUV51jaOwsKONdF5QUFxyiqGvsKWQd2BRT1pvh5+usaeTemJTT1hshJytsamVfWVUT1ZpgZqrsauYgGhVT1Vmf5eqsaybg2tXT1NkfJSosa2ehm1ZT1JheZGmsa+giXBbUFFfdo6ksLCijHNdUFBdc4uir7Ckj3ZfUU9acIifrrGnknliUk9ZbYWdrbGolX1kVE9XaoKarLGqmIBnVU5VZ4CYqrGsmoJqV09UZH2VqLGtnYVtWU9SYnmSp7Gun4hwWk9RX3aPpLCvootzXVBQXXOMorCwpI52X1FQW3CJoK+xppF5YVJPWW2Gnq2xqJR8ZFNPV2uDm6yxqpd/ZlVPVWiAmKuxq5qBaVZPVGV9lamxrZyEbFhPU2J6k6exrp+Hb1pPUWB3kKWwr6GKclxQUF50jaOwsKONdV5RUFxxiqGvsaaQeGFST1luh56usaeTe2NTT1hrg5yssamWfmZUT1ZogJmrsquZgGhWT1Rmfpapsaycg2tYT1Nje5Onsa6eh25ZT1JheJCmsa+hinFcUFFedY2jsLCjjXReUFBccoqhr7ClkHdgUU9ab4efrrGnk3piU09YbIScrbGplX1lVE9WaYGaq7GrmIBoVU9VZn+XqrGsm4NrV09TZHyUqLGtnoZtWU9SYXmRprGvoIlwW1BRX3aOpLCwooxzXVBQXXOLoq+wpI92X1FPWnCIn66xp5J5YlJPWW2Fna2xqJV9ZFRPV2qCmqyxqpiAZ1VOVWeAmKqxrJqCaldPVGR9laixrZ2FbVlPUmJ5kqexrp+IcFpPUV92j6Swr6KLc11QUF10i6Csq6CMd2VaWmR1hpafoJiKfG5mZmx3g42UlJCHf3dycnV7gIaIiIaDgH59fn+A","prepis":"Ukázka má po celou dobu stejnou výšku.","s":"Jeden souvislý tón","alternativy":["Jeden tón","Jeden"],"v":"Záznam obsahuje jediný sinusový tón."},{"id":"vzor-razeni","kat":"Historie","b":15,"typ":"razeni","q":"Seřaď události od nejstarší po nejnovější.","polozky":["Vznik České republiky","Vznik Československa","Sametová revoluce"],"s":[1,2,0],"v":"Roky v pořadí jsou 1918, 1989 a 1993."},{"id":"vzor-schema","kat":"Elektrotechnika","b":10,"typ":"schema","q":"Jaký odpor mají dva sériově zapojené rezistory 10 Ω a 20 Ω?","svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 150\" width=\"420\" height=\"150\">\u003cpath d=\"M30 75 H100 M180 75 H240 M320 75 H390\" fill=\"none\" stroke=\"#1c356e\" stroke-width=\"4\"/>\u003crect x=\"100\" y=\"60\" width=\"80\" height=\"30\" fill=\"#fff2bd\" stroke=\"#1c356e\" stroke-width=\"3\"/>\u003crect x=\"240\" y=\"60\" width=\"80\" height=\"30\" fill=\"#fff2bd\" stroke=\"#1c356e\" stroke-width=\"3\"/>\u003ctext x=\"115\" y=\"46\" fill=\"#163055\" font-size=\"19\">10 Ω\u003c/text>\u003ctext x=\"254\" y=\"46\" fill=\"#163055\" font-size=\"19\">20 Ω\u003c/text>\u003c/svg>","alt":"Dva rezistory připojené za sebou","o":["30 Ω","15 Ω","20 Ω"],"s":0,"v":"Při sériovém zapojení se odpory sčítají."}]};
+/* Registr typů. Vyhodnocení je stejné v tabuli, Rychlopalbě i Finále. */
+const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLocaleLowerCase("cs").trim().replace(/\s+/g, " ").replace(/[.!?]+$/, "").trim();
+const points = [5, 10, 15];
+const own = (o, key) => Object.prototype.hasOwnProperty.call(o, key);
+const copy = value => JSON.parse(JSON.stringify(value));
+const fmt = value => new Intl.NumberFormat("cs-CZ", {maximumFractionDigits: 12}).format(value);
+const signed = value => `${value > 0 ? "+" : ""}${value}`;
+const nums = n => Array.from({length: n}, (_, i) => i);
+const choose = a => a[Math.floor(Math.random() * a.length)];
+const isNumber = x => typeof x === "number" && Number.isFinite(x) && Math.abs(x) <= 1e15;
+function parseGuess(raw) {
+  const text = String(raw ?? "").trim().replace(/[ \u00a0\u202f]+/g, "").replace(",", ".").replace(/−/g, "-");
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) return null;
+  const value = Number(text);
+  return isNumber(value) ? value : null;
+}
+const near = (a, b, tol = 0) => a === b || (tol > 0 && Math.abs(a - b) <= tol + Number.EPSILON * Math.max(Math.abs(a), Math.abs(b), tol));
+const trueFalse = ["Pravda", "Lež"];
+const choices = {
+  kind: () => "choice",
+  choices: q => q.o,
+  correct: q => q.o[q.s],
+  check: (q, a) => a === q.s || (typeof a === "string" && !!normalize(a) && normalize(a) === normalize(q.o[q.s]))
+};
+const written = {
+  kind: () => "text",
+  correct: q => q.s,
+  check: (q, a) => !!normalize(a) && [q.s, ...(q.alternativy || [])].some(x => normalize(x) === normalize(a))
+};
+const mediaAnswer = {
+  kind: q => q.o ? "choice" : "text",
+  choices: choices.choices,
+  correct: q => (q.o ? choices : written).correct(q),
+  check: (q, a) => (q.o ? choices : written).check(q, a)
+};
+const TYPES = Object.freeze({
+  abc: {...choices, name: "A, B, C"},
+  otevrena: {...written, name: "Otevřená"},
+  pravda: {
+    name: "Pravda / lež", kind: () => "choice", choices: () => trueFalse,
+    correct: q => trueFalse[q.s ? 0 : 1], check: (q, a) => a === (q.s ? 0 : 1)
+  },
+  odhad: {
+    name: "Číselný odhad", kind: () => "number",
+    correct: q => fmt(q.s) + (q.jednotka ? ` ${q.jednotka}` : ""),
+    check: (q, a) => isNumber(a) && near(a, q.s, q.tolerance || 0)
+  },
+  obrazek: {...mediaAnswer, name: "Obrázková"},
+  zvuk: {...mediaAnswer, name: "Zvuková"},
+  razeni: {
+    name: "Seřazování", kind: () => "order",
+    correct: q => q.s.map(i => q.polozky[i]).join(" → "),
+    check: (q, a) => Array.isArray(a) && a.length === q.s.length && a.every((v, i) => v === q.s[i])
+  },
+  schema: {...mediaAnswer, name: "Schéma"}
+});
+const typeFor = q => TYPES[q.typ] || TYPES.abc;
+function answerKind(q, opts) {
+  const kind = typeFor(q).kind(q);
+  return kind === "choice" && q.typ !== "pravda" && !opts ? "text" : kind;
+}
+
+const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/;
+const SVG_TAGS = new Set("svg g defs marker path line polyline polygon rect circle ellipse text tspan title desc symbol use clipPath pattern linearGradient radialGradient stop mask".split(" "));
+function validSVG(svg) {
+  if (typeof svg !== "string" || svg.length > 200000 || /<!\s*(DOCTYPE|ENTITY)|<\?(?!xml\s)/i.test(svg)) return false;
+  const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+  const root = doc.documentElement;
+  if (root.localName !== "svg" || root.namespaceURI !== "http://www.w3.org/2000/svg" || doc.getElementsByTagName("parsererror").length) return false;
+  return [root, ...root.querySelectorAll("*")].every(node => SVG_TAGS.has(node.localName) &&
+    node.namespaceURI === root.namespaceURI && Array.from(node.attributes).every(attr => {
+      if (/^on/i.test(attr.localName) || attr.localName === "style" || attr.name === "xml:base") return false;
+      if (attr.localName === "href") return /^#[\w:.-]+$/.test(attr.value);
+      return !/url\s*\(/i.test(attr.value) || /^url\(#[\w:.-]+\)$/.test(attr.value.trim());
+    }));
+}
+function mediaURL(value, kind) {
+  if (typeof value !== "string" || value.length > 4_000_000) return null;
+  const text = value.trim();
+  if (/^https?:\/\//i.test(text)) {
+    try {
+      const url = new URL(text);
+      return url.username || url.password ? null : url.href;
+    } catch { return null; }
+  }
+  if (kind === "audio") return /^data:audio\/(?:mpeg|mp3|wav|x-wav|ogg|mp4|aac|webm);base64,[A-Za-z0-9+/]+={0,2}$/i.test(text) ? text : null;
+  if (/^data:image\/(?:png|jpeg|gif|webp|avif);base64,[A-Za-z0-9+/]+={0,2}$/i.test(text)) return text;
+  const data = /^data:image\/svg\+xml((?:;charset=utf-8)?)(;base64)?,([\s\S]+)$/i.exec(text);
+  if (!data) return null;
+  try {
+    const svg = data[2] ? new TextDecoder("utf-8", {fatal: true}).decode(Uint8Array.from(atob(data[3]), x => x.charCodeAt(0))) : decodeURIComponent(data[3]);
+    return validSVG(svg) ? "data:image/svg+xml," + encodeURIComponent(svg) : null;
+  } catch { return null; }
+}
+
+const questionFields = new Set("id kat b typ q o s v img audio svg alt prepis alternativy tolerance jednotka polozky".split(" "));
+function validateQuestion(row) {
+  const errors = [], result = {};
+  if (!row || typeof row !== "object" || Array.isArray(row)) return {errors:["Otázka musí být objekt."]};
+  Object.keys(row).filter(k => !questionFields.has(k)).forEach(k => errors.push(`Neznámé pole ${k}.`));
+  function text(key, max, required = false) {
+    const v = row[key];
+    if (!required && v === undefined) return;
+    if (typeof v !== "string" || (required && !v.trim()) || v.trim().length > max) {
+      errors.push(`${key}: ${required ? "vyplň text" : "použij text"} o délce nejvýše ${max} znaků.`);
+    } else result[key] = v.trim();
+  }
+  function texts(key, min, max) {
+    const values = row[key];
+    if (!Array.isArray(values) || values.length < min || values.length > max || !values.every(x => typeof x === "string" && normalize(x) && x.trim().length <= 500)) {
+      errors.push(`${key}: očekávám ${min === max ? min : min + " až " + max} neprázdných textů (max. 500 znaků každý).`);
+      return;
+    }
+    if (new Set(values.map(normalize)).size !== values.length) errors.push(`${key}: položky se opakují.`);
+    result[key] = values.map(x => x.trim());
+  }
+  text("id", 100, true);
+  if (result.id && !ID_PATTERN.test(result.id)) errors.push("id: použij písmena A–Z, číslice, tečku, podtržítko, dvojtečku nebo pomlčku. Začni písmenem nebo číslicí.");
+  text("kat", 80, true);
+  if (result.kat && /[|\n\r]/.test(result.kat)) errors.push("kat: vynech znak | a zalomení řádku.");
+  if (points.includes(row.b)) result.b = row.b;
+  else errors.push("b: použij číslo 5, 10 nebo 15.");
+  if (typeof row.typ === "string" && own(TYPES, row.typ)) result.typ = row.typ;
+  else errors.push(`typ: očekávám ${Object.keys(TYPES).join(", ")}.`);
+  text("q", 1500, true);
+  text("v", 3000);
+  text("alt", 240);
+  text("prepis", 1500);
+  for (const key of ["img", "audio"]) {
+    if (row[key] === undefined || row[key] === "") continue;
+    const url = mediaURL(row[key], key);
+    if (url) result[key] = url;
+    else errors.push(`${key}: očekávám platnou HTTP(S) adresu nebo podporovanou data URI.`);
+  }
+  if (row.svg !== undefined && row.svg !== "") {
+    if (validSVG(row.svg)) result.svg = row.svg.trim();
+    else errors.push("svg: použij statický SVG s xmlns, bez skriptů, stylů, externích odkazů a aktivních prvků.");
+    if (result.img) errors.push("Vyber jen jeden zdroj obrázku, img nebo svg.");
+  }
+  const typ = result.typ;
+  const choice = typ === "abc" || (["obrazek", "zvuk", "schema"].includes(typ) && row.o !== undefined);
+  const open = typ === "otevrena" || (["obrazek", "zvuk", "schema"].includes(typ) && row.o === undefined);
+  if (choice) {
+    texts("o", 3, 3);
+    if ([0, 1, 2].includes(row.s)) result.s = row.s;
+    else errors.push("s: použij index správné možnosti 0, 1 nebo 2.");
+  } else if (open) {
+    text("s", 500, true);
+    if (row.alternativy !== undefined) texts("alternativy", 0, 30);
+  } else if (typ === "pravda") {
+    if (typeof row.s === "boolean") result.s = row.s;
+    else errors.push("s: pravda / lež vyžaduje true nebo false.");
+  } else if (typ === "odhad") {
+    if (isNumber(row.s)) result.s = row.s;
+    else errors.push("s: očekávám číslo v rozsahu ±10¹⁵.");
+    if (row.tolerance !== undefined) {
+      if (isNumber(row.tolerance) && row.tolerance >= 0) result.tolerance = row.tolerance;
+      else errors.push("tolerance: očekávám nezáporné číslo do 10¹⁵.");
+    }
+    text("jednotka", 40);
+  } else if (typ === "razeni") {
+    texts("polozky", 2, 12);
+    const arr = result.polozky || [];
+    if (Array.isArray(row.s) && arr.length && row.s.length === arr.length &&
+      new Set(row.s).size === arr.length && row.s.every(i => Number.isInteger(i) && i >= 0 && i < arr.length)) result.s = [...row.s];
+    else errors.push("s: u seřazování uveď každý index z pole polozky právě jednou.");
+  }
+  for (const [key, allowed] of [["o", choice], ["alternativy", open], ["tolerance", typ === "odhad"], ["jednotka", typ === "odhad"], ["polozky", typ === "razeni"]]) {
+    if (row[key] !== undefined && !allowed) errors.push(`${key}: u tohoto typu se nepoužívá.`);
+  }
+  return errors.length ? {errors} : {value:result, errors};
+}
+
+/* Stejné úložiště jako v části 1: IndexedDB kdm, stores q a kv. */
+let DB = [], used = new Set(), cfg = {...D}, save = null, extra = [], res = [];
+let bankById = new Map(), buckets = new Map();
+const baseCats = new Map(KAT.map(([name, icon]) => [name, icon]));
+const cats = () => [...KAT, ...extra.map(k => [k, "📁"])];
+const ic = k => baseCats.get(k) || "📁";
+const cellKey = (k, b) => `${k}|${b}`;
+const bucket = (k, b) => buckets.get(cellKey(k, b)) || [];
+const remaining = () => DB.reduce((n, q) => n + !used.has(q.id), 0);
+const catalog = (rows, registered) => [...new Set([...registered, ...rows.map(q => q.kat)])].filter(k => !baseCats.has(k));
+function indexBank(rows, registered) {
+  DB = rows;
+  extra = catalog(rows, registered);
+  bankById = new Map();
+  buckets = new Map();
+  for (const q of rows) {
+    bankById.set(q.id, q);
+    const key = cellKey(q.kat, q.b);
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(q);
+  }
+}
+
+let dbp, tail = Promise.resolve(), storageMode = "persistent", bankBusy = false;
+const mem = {q:new Map(), kv:new Map()};
+function storageWarning(text) {
+  const p = $("#storage-note");
+  p.hidden = false;
+  p.textContent = text;
+}
+function IDB() {
+  if (dbp) return dbp;
+  dbp = new Promise(resolve => {
+    try {
+      const req = indexedDB.open("kdm", 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains("q")) db.createObjectStore("q", {keyPath:"id"});
+        if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+      };
+      req.onsuccess = () => {
+        if (storageMode === "memory") return req.result.close();
+        req.result.onversionchange = () => req.result.close();
+        resolve(req.result);
+      };
+      req.onerror = req.onblocked = () => { storageMode = "memory"; resolve(null); };
+    } catch { storageMode = "memory"; resolve(null); }
+  });
+  return dbp;
+}
+function queue(job) {
+  const p = tail.then(job);
+  tail = p.catch(() => {});
+  return p;
+}
+async function readStore(name, key) {
+  const db = await IDB();
+  if (!db) return key === undefined ? [...mem[name].values()] : mem[name].get(key);
+  return new Promise((resolve, reject) => {
+    const store = db.transaction(name).objectStore(name);
+    const req = key === undefined ? store.getAll() : store.get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+const kvGet = async (k, fallback) => (await readStore("kv", k)) ?? fallback;
+
+// Každých 250 požadavků naplánuje další dávku v téže transakci. Selhání vrátí celou změnu.
+function batch(store, rows, method = "put") {
+  let offset = 0;
+  function next() {
+    let last;
+    for (const row of rows.slice(offset, offset + 250)) last = store[method](row);
+    offset += 250;
+    if (last && offset < rows.length) last.onsuccess = next;
+  }
+  next();
+}
+function writeData(keys, rows) {
+  const values = copy(keys);
+  return queue(async () => {
+    const db = await IDB();
+    if (!db) {
+      for (const q of rows || []) mem.q.set(q.id, q);
+      for (const [k,v] of Object.entries(values)) mem.kv.set(k, v);
+      return;
+    }
+    await new Promise((resolve, reject) => {
+      const t = db.transaction(rows ? ["q", "kv"] : ["kv"], "readwrite");
+      t.oncomplete = resolve;
+      t.onabort = () => reject(t.error || new Error("Zápis do IndexedDB byl přerušen."));
+      const kv = t.objectStore("kv");
+      for (const [k,v] of Object.entries(values)) kv.put(v, k);
+      if (rows) batch(t.objectStore("q"), rows);
+    });
+  });
+}
+const kvSet = (k,v) => writeData({[k]:v});
+function saveFailed() {
+  const message = "Zápis do prohlížeče selhal. Rozpracované změny jsou stále otevřené. Zkus uvolnit místo nebo data vyexportuj.";
+  storageWarning(message);
+  toast(message);
+}
+function bankWrite(change) {
+  return queue(async () => {
+    const db = await IDB();
+    if (!db) {
+      const edit = change([...mem.q.values()]);
+      mem.q = new Map(edit.rows.map(q => [q.id,q]));
+      mem.kv.set("kat", edit.extra);
+      return edit;
+    }
+    return new Promise((resolve,reject) => {
+      const t = db.transaction(["q","kv"], "readwrite"), store = t.objectStore("q"), kv = t.objectStore("kv");
+      let answer, failure;
+      t.oncomplete = () => resolve(answer);
+      t.onabort = () => reject(failure || t.error || new Error("Databázi se nepodařilo změnit."));
+      const read = store.getAll();
+      read.onsuccess = () => {
+        const readCats = kv.get("kat");
+        readCats.onsuccess = () => {
+          try {
+            answer = change(read.result, readCats.result);
+            if (answer.clear) store.clear();
+            if (answer.remove) store.delete(answer.remove);
+            batch(store, answer.put || [], answer.add ? "add" : "put");
+            kv.put(answer.extra, "kat");
+          } catch (error) { failure = error; t.abort(); }
+        };
+      };
+    });
+  });
+}
+function localData(k, fallback) {
+  try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
+}
+const array = v => Array.isArray(v) ? v : [];
+function seededRaw() {
+  return RAW.trim().split("\n").map((l,i) => {
+    const p = l.split("|");
+    return {id:`b${i}`, kat:KAT[OLD[+p[0]]][0], b:+p[1], typ:"abc", q:p[2], o:p.slice(3,6), s:+p[6], v:p[7]};
+  });
+}
+const legacyHash = text => {
+  let hash = 0;
+  for (const c of text) hash = (hash * 31 + c.charCodeAt(0)) | 0;
+  return "c" + (hash >>> 0).toString(36);
+};
+function legacyQuestion(row) {
+  if (!row || typeof row !== "object" || !own(row, "k")) return row;
+  const {k, ...rest} = row;
+  const oldNames = {"Automotive a automobily":"Automotive", "Informatika a technologie":"Informatika", "Filmy, seriály a hudba":"Filmy a seriály", "Chytáky":"Logika a chytáky"};
+  const cat = typeof k === "number" ? KAT[OLD[k]]?.[0] : own(oldNames, k) ? oldNames[k] : k;
+  return {...rest, id:rest.id ?? (typeof rest.q === "string" ? legacyHash(rest.q) : undefined), kat:cat, typ:"abc"};
+}
+// Řádky šesti ukázek v Části 1 měly vlastní pořadí, odlišné od skutečné banky RAW.
+const DEMO_TO_RAW = [0,2,7,9,12,15];
+function migrateBank(rows, ids, first) {
+  const raw = seededRaw(), byId = new Map(rows.map(q => [q.id,q]));
+  const legacyUsed = new Set(array(localData("kdm_u", [])));
+  const demo = new Map();
+  for (const [i,j] of DEMO_TO_RAW.entries()) {
+    const id = `b${i}`;
+    const current = byId.get(id);
+    if (i !== j && current && current.q === raw[j].q && current.kat === raw[j].kat) {
+      demo.set(id, `b${j}`);
+      byId.delete(id);
+    }
+  }
+  const batchRows = [...raw, ...LEGACY_BANK, ...NEW_BANK];
+  const seen = new Set([...byId.values()].map(q => normalize(q.q)));
+  const writes = [];
+  for (const q of batchRows) {
+    if (byId.has(q.id) || seen.has(normalize(q.q))) continue;
+    seen.add(normalize(q.q));
+    byId.set(q.id, q);
+    writes.push(q);
+  }
+  if (first) {
+    for (const previous of array(localData("kdm_c", []))) {
+      const {value:q} = validateQuestion(legacyQuestion(previous));
+      if (!q || byId.has(q.id) || seen.has(normalize(q.q))) continue;
+      seen.add(normalize(q.q));
+      byId.set(q.id, q);
+      writes.push(q);
+    }
+  }
+  const history = (first ? [...legacyUsed] : ids.map(id => legacyUsed.has(id) ? id : demo.get(id) || id))
+    .concat(array(localData("spsek-kviz-used-v1", [])).map(id => LEGACY_IDS[id]).filter(Boolean));
+  return {rows:[...byId.values()], writes, ids:[...new Set(history.filter(x => typeof x === "string" && ID_PATTERN.test(x)))]};
+}
+const colors = x => typeof x === "string" && /^#[\da-f]{6}$/i.test(x) ? x : null;
+function config(data) {
+  const c = {...D, ...data};
+  c.n = Math.min(6, Math.max(2, Math.floor(+c.n || D.n)));
+  c.names = array(c.names).map(x => String(x ?? "").slice(0,20));
+  c.cols = COL.map((x,i) => colors(array(c.cols)[i]) || x);
+  c.kat = [...new Set(array(c.kat).filter(k => typeof k === "string"))];
+  c.lim = [15,30,45,60,90,120].includes(c.lim) ? c.lim : D.lim;
+  c.vol = isNumber(c.vol) ? Math.min(1,Math.max(0,c.vol)) : D.vol;
+  c.start = Number.isInteger(c.start) && c.start >= 0 && c.start < c.n ? c.start : "r";
+  c.modes = orderModes(c.modes ?? ["klasika"]);
+  return c;
+}
+async function boot() {
+  let [rows,seed,version,ids,registered,settings,last,results] = await Promise.all([
+    readStore("q"), kvGet("seed",0), kvGet("bankVersion",0), kvGet("used",[]), kvGet("kat",[]), kvGet("cfg",{}), kvGet("save",null), kvGet("res",[])
+  ]);
+  ids = array(ids);
+  if (version < 2) {
+    const migration = migrateBank(rows, ids, !seed);
+    rows = migration.rows;
+    ids = migration.ids;
+    await writeData({seed:1, bankVersion:2, used:ids, kat:catalog(rows, array(registered))}, migration.writes);
+  }
+  indexBank(rows, array(registered));
+  cfg = config(settings);
+  used = new Set(ids);
+  save = last;
+  res = array(results);
+  if (storageMode === "memory") storageWarning("Prohlížeč tady nepovolil IndexedDB. Změny fungují jen do zavření stránky. Pro trvalé uložení otevři kvíz v Safari z webové adresy.");
+  view("setup");
+  rs();
+}
+
+/* Herní jádro Části 1 rozšířené o pořadí kol, různé odpovědi a trvalý stav otázky. */
+const MODES = Object.freeze({
+  klasika:{name:"Klasika", hint:"Výběr kategorií a hodnot na tabuli.", board:true},
+  rychlopalba:{name:"Rychlopalba", hint:"Každý tým má 60 sekund. Správná odpověď přidá 5 bodů.", rapid:true},
+  riskuj:{name:"Riskuj", hint:"Za chybu se odečte stejná hodnota, jakou lze získat.", board:true, risk:true},
+  odhadovacka:{name:"Odhadovačka", hint:"Všechny týmy tipují. Body získá nejbližší odhad.", group:"estimate"},
+  finale:{name:"Finále", hint:"Poslední otázka. Každý tým může vsadit až polovinu svých bodů.", group:"final"}
+});
+const orderModes = modes => [...new Set(array(modes).filter(x => typeof x === "string" && own(MODES, x) && x !== "finale"))]
+  .concat(array(modes).includes("finale") ? ["finale"] : []);
+let G = null, cur = null;
+const tmr = {on:false,left:0,max:30,t:0};
+let ending = false;
+const mode = () => MODES[G.mode];
+const activePools = () => new Set(G.ks);
+const reserved = () => new Set(Object.values(G.reserve || {}).filter(Boolean));
+function unused(q, skip = reserved()) { return !used.has(q.id) && !skip.has(q.id); }
+function avail(k,b) { const skip = reserved(); return bucket(k,b).filter(q => unused(q,skip)); }
+function pool() { const selected = activePools(), skip = reserved(); return DB.filter(q => selected.has(q.kat) && unused(q,skip)); }
+function boardSlots(ks, omit = new Set()) {
+  return ks.flatMap(k => points.filter(b => bucket(k,b).some(q => !used.has(q.id) && !omit.has(q.id))).map(b => cellKey(k,b)));
+}
+const left = () => boardSlots(G.ks, reserved()).filter(id => !G.done[id]).length;
+const gainFor = (base, secret, double) => base * (secret ? 2 : 1) * (double ? 2 : 1);
+const maxBet = team => Math.max(0, Math.floor(team.s / 2));
+function teamOutcome(team, kat, correct, delta) {
+  team.s += delta;
+  if (correct) {
+    team.ok++;
+    if (kat) Object.defineProperty(team.kt, kat, {value:(own(team.kt,kat) ? (+team.kt[kat] || 0) : 0) + 1, enumerable:true, writable:true, configurable:true});
+  } else team.bad++;
+}
+function nearest(guesses, target) {
+  const distances = guesses.map(x => isNumber(x) ? Math.abs(x - target) : Infinity);
+  const best = Math.min(...distances);
+  return distances.map(x => Number.isFinite(x) && (x === best || Math.abs(x-best) <= Number.EPSILON * Math.max(x,best) * 2));
+}
+const rankOrder = teams => teams.map((t,i) => ({...t,i})).sort((a,b) => b.s - a.s || a.i - b.i)
+  .map((t,_,all) => ({...t,rank:all.findIndex(other => other.s === t.s) + 1}));
+const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2,11)}`;
+
+/* Zvuky a ovládání z Části 1 včetně odemčení AudioContext klepnutím na iPadu. */
+let ac, toastTimer;
+const S = {sel:[[520,.1],[780,.15]],ok:[[523,.12],[659,.12],[784,.3]],no:[[220,.3,"sawtooth"],[150,.45,"sawtooth"]],time:[[880,.15,"square"],[880,.15,"square"],[440,.6,"square"]],win:[[523,.15],[659,.15],[784,.15],[1046,.35],[784,.15],[1046,.6]],sec:[[1046,.1],[1318,.1],[1568,.1],[2093,.35]],final:[[196,.22],[294,.22],[392,.25],[588,.42]]};
+function unlockSound() {
+  if (!cfg.snd || !cfg.vol) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended" || ac.state === "interrupted") ac.resume().catch(() => {});
+  } catch {}
+}
+function beep(notes) {
+  if (!cfg.snd || !cfg.vol) return;
+  unlockSound();
+  if (!ac) return;
+  let t = ac.currentTime;
+  for (const [f,d,ty] of notes) {
+    const o = ac.createOscillator(), gain = ac.createGain();
+    o.type = ty || "sine";
+    o.frequency.value = f;
+    gain.gain.setValueAtTime(Math.max(.001,.25 * cfg.vol),t);
+    gain.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(gain);gain.connect(ac.destination);o.start(t);o.stop(t+d);
+    t += d * .8;
+  }
+}
+function toast(text) {
+  const e = $("#toast");
+  clearTimeout(toastTimer);
+  e.textContent = text;
+  e.classList.add("on");
+  toastTimer = setTimeout(() => e.classList.remove("on"), 2400);
+}
+async function fs() {
+  const doc = document.documentElement;
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (doc.requestFullscreen || doc.webkitRequestFullscreen) await (doc.requestFullscreen || doc.webkitRequestFullscreen).call(doc);
+    else toast("Celá obrazovka není v tomto prohlížeči dostupná.");
+  } catch { toast("Celá obrazovka se nepodařila otevřít."); }
+}
+$$(".fs").forEach(b => b.onclick = fs);
+function conf(button, fn, label) {
+  let armed = false, timer;
+  const original = button.textContent;
+  const disarm = () => { armed = false; clearTimeout(timer); button.textContent = original; };
+  button.onclick = () => {
+    if (armed) { disarm(); fn(); return; }
+    armed = true; button.textContent = label;
+    timer = setTimeout(disarm,3000);
+  };
+  return disarm;
+}
+const views = ["setup","game","bank","editor","history","results","end"];
+function view(id) {
+  for (const x of views) $("#"+x).hidden = x !== id;
+  $("#sc").hidden = id !== "game";
+  $("#q").hidden = true;
+  $("#game").inert = false;
+  $("#"+id).scrollTop = 0;
+}
+function focusHead(id) { $(id)?.focus({preventScroll:true}); }
+const msg = text => { $("#msg").textContent = text; };
+const saveConfig = () => kvSet("cfg",cfg).catch(saveFailed);
+function rs() {
+  $("#tn").textContent = cfg.n;
+  $("#tm").disabled = cfg.n <= 2;
+  $("#tp").disabled = cfg.n >= 6;
+  $("#tl").innerHTML = nums(cfg.n).map(i => `<div class="tl"><input type="text" maxlength="20" data-i="${i}" aria-label="Název týmu ${i+1}" value="${esc(cfg.names[i] || `Tým ${i+1}`)}"><input type="color" data-c="${i}" aria-label="Barva týmu ${i+1}" value="${cfg.cols[i]}"></div>`).join("");
+  startingTeam();
+  $("#lim").innerHTML = [15,30,45,60,90,120].map(v => `<option value="${v}">${v} sekund</option>`).join("");
+  $("#lim").value = cfg.lim;
+  $$("[data-f]").forEach(e => { if (e.type === "checkbox") e.checked = !!cfg[e.dataset.f]; else e.value = cfg[e.dataset.f]; });
+  $("#cats").innerHTML = cats().map(([n,icon]) => `<label class="chip ${cfg.kat.includes(n) ? "on" : ""}"><input type="checkbox" data-k="${esc(n)}" ${cfg.kat.includes(n) ? "checked" : ""}>${icon} ${esc(n)}</label>`).join("");
+  const n = remaining();
+  $("#info").textContent = `V bance ${DB.length} otázek · nepoužitých ${n}${n ? "" : " · Došly otázky. Otevři historii nebo správce."}`;
+  $("#resume").hidden = !(save && !save.over);
+  if (save && !save.over) {
+    $("#resume").innerHTML = `Rozehraná hra: ${array(save.T).map(t => esc(t.n)+" "+t.s).join(" · ")}<div class="row" style="margin-top:8px"><button id="rsm">Pokračovat ve hře</button><button id="rsd">Zahodit hru</button></div>`;
+    $("#rsm").onclick = resumeGame;
+    conf($("#rsd"), () => {
+      kvSet("save",null).then(() => { save = null; rs(); msg("Rozehraná hra byla odstraněna. Historie otázek zůstala uložená."); }).catch(saveFailed);
+    }, "Potvrdit zahození hry");
+  }
+  drawModes();
+}
+function startingTeam() {
+  $("#st").innerHTML = `<option value="r">Náhodně</option>`+nums(cfg.n).map(i => `<option value="${i}">${esc(cfg.names[i] || `Tým ${i+1}`)}</option>`).join("");
+  if (cfg.start >= cfg.n) cfg.start = "r";
+  $("#st").value = cfg.start;
+}
+function drawModes() {
+  const selected = cfg.modes;
+  const order = selected.concat(Object.keys(MODES).filter(x => !selected.includes(x)));
+  $("#mode-list").innerHTML = order.map(id => {
+    const i = selected.indexOf(id), m = MODES[id];
+    const controls = i >= 0 && id !== "finale" ? `<div class="mode-order"><button data-mode="${id}" data-dir="-1" aria-label="Posunout ${m.name} výš" ${i > 0 ? "" : "disabled"}>↑</button><button data-mode="${id}" data-dir="1" aria-label="Posunout ${m.name} níž" ${i + 1 < selected.length && selected[i+1] !== "finale" ? "" : "disabled"}>↓</button></div>` : "";
+    return `<div class="mode-row"><label><input type="checkbox" data-mode-toggle="${id}" ${i >= 0 ? "checked" : ""}><span><b>${i >= 0 ? `${i+1}. ` : ""}${m.name}</b><small>${m.hint}</small></span></label>${controls}</div>`;
+  }).join("");
+}
+$("#mode-list").onchange = e => {
+  const id = e.target.dataset.modeToggle;
+  if (!id) return;
+  cfg.modes = orderModes(e.target.checked ? [...cfg.modes,id] : cfg.modes.filter(m => m !== id));
+  drawModes();saveConfig();
+  focusHead(`[data-mode-toggle="${id}"]`);
+};
+$("#mode-list").onclick = e => {
+  const b = e.target.closest("button[data-mode]");
+  if (!b || b.disabled) return;
+  const i = cfg.modes.indexOf(b.dataset.mode), j = i + Number(b.dataset.dir);
+  [cfg.modes[i],cfg.modes[j]] = [cfg.modes[j],cfg.modes[i]];
+  drawModes();saveConfig();
+  const next = $(`[data-mode="${b.dataset.mode}"][data-dir="${b.dataset.dir}"]`);
+  (next && !next.disabled ? next : $(`[data-mode-toggle="${b.dataset.mode}"]`))?.focus({preventScroll:true});
+};
+function resizeTeams(direction) { cfg.n = Math.min(6,Math.max(2,cfg.n + direction)); rs();saveConfig(); }
+$("#tm").onclick = () => resizeTeams(-1);
+$("#tp").onclick = () => resizeTeams(1);
+$("#tl").oninput = e => {
+  const t = e.target;
+  if (t.dataset.i != null) cfg.names[t.dataset.i] = t.value;
+  if (t.dataset.c != null) cfg.cols[t.dataset.c] = colors(t.value) || COL[t.dataset.c];
+};
+$("#tl").onchange = () => { startingTeam();saveConfig(); };
+$("#st").onchange = e => { cfg.start = e.target.value === "r" ? "r" : +e.target.value; saveConfig(); };
+$("#lim").onchange = e => { cfg.lim = +e.target.value; saveConfig(); };
+$("#setup").addEventListener("change",e => {
+  const t = e.target, f = t.dataset.f;
+  if (f) {
+    cfg[f] = t.type === "checkbox" ? t.checked : +t.value;
+    saveConfig();
+  }
+  if (t.dataset.k == null) return;
+  const k = t.dataset.k;
+  cfg.kat = cfg.kat.filter(x => x !== k);
+  if (t.checked) cfg.kat.push(k);
+  t.parentNode.classList.toggle("on",t.checked);
+  saveConfig();
+});
+$("#ak").onclick = () => {
+  const name = $("#nk").value.trim();
+  if (!name || /[|\n\r]/.test(name) || cats().some(([k]) => normalize(k) === normalize(name))) return msg("Zadej nový název kategorie bez znaku |.");
+  const next = [...extra,name];
+  kvSet("kat",next).then(() => { extra = next; cfg.kat.push(name); $("#nk").value = ""; msg(""); rs(); saveConfig(); }).catch(saveFailed);
+};
+
+/* Uložená otázka odkazuje na záznam v q. Historie a uložená hra se zapisují společně. */
+function persist(withUsed = false) {
+  if (!G || G.over) return Promise.resolve();
+  const data = cur ? {...cur, q:undefined, questionId:cur.q?.id || null, timer:{...tmr}} : null;
+  if (cur?.q) {
+    const {img,audio,svg,...question} = cur.q;
+    data.question = question;
+  }
+  save = copy({...G, open:data});
+  return writeData(withUsed ? {save, used:[...used]} : {save}).catch(saveFailed);
+}
+function capture() { return copy({T:G.T,done:G.done,act:G.act,round:G.round,after:G.after}); }
+function checkpoint(before = capture(), historyId = null) {
+  addUndo({before,historyId});
+}
+function addUndo(action) {
+  G.snap.push(action);
+  if (G.snap.length > 20) G.snap.shift();
+}
+function restore(before) {
+  G.T = before.T; G.done = before.done; G.act = before.act;
+  if (before.round) G.round = before.round;
+  G.after = !!before.after;
+}
+function resumeGame() {
+  if (!save || save.over || !array(save.T).length) return;
+  unlockSound();
+  const {open,...game} = copy(save);
+  G = game;
+  G.plan = orderModes(game.plan || [own(MODES,game.mode) ? game.mode : "klasika"]);
+  G.ix = Math.min(Math.max(0,game.ix || 0),G.plan.length - 1);
+  G.mode = G.plan[G.ix];
+  G.id = game.id || uid();
+  G.round = game.round || {};
+  G.reserve = game.reserve || {};
+  G.after = !!game.after;
+  G.snap = array(game.snap);
+  G.T.forEach((t,i) => { t.c = colors(t.c) || COL[i]; t.kt = t.kt || {}; t.j = t.j || {h:1,t:1,d:1}; });
+  cur = null;
+  if (open) {
+    const latest = bankById.get(open.questionId);
+    let q = latest;
+    if (open.question) {
+      q = open.question;
+      if (latest?.q === q.q && latest.typ === q.typ) q = {...latest,...q};
+    }
+    if (q || !open.questionId) {
+      const {questionId,timer,question,...current} = open;
+      cur = {...current,q};
+      Object.assign(tmr,timer || {on:false,left:0,max:G.lim,t:Date.now()});
+    } else {
+      if (open.before && open.state !== "rev") restore(open.before);
+      if (mode().rapid && open.state !== "rev") G.round.running = false;
+      toast("Uložená otázka už v bance není.");
+    }
+  }
+  showG();
+  if (cur) { drawQ(); tick(); }
+  else if (mode().board && !left() && !G.after) finishStage();
+}
+function plannedQuestions(plan, ks) {
+  const selected = new Set(ks), available = DB.filter(q => selected.has(q.kat) && !used.has(q.id));
+  const reserve = {};
+  if (plan.includes("odhadovacka")) {
+    const pick = choose(available.filter(q => q.typ === "odhad"));
+    if (!pick) throw new Error("Odhadovačka potřebuje nepoužitý číselný odhad ve vybraných kategoriích.");
+    reserve.odhadovacka = pick.id;
+  }
+  if (plan.includes("finale")) {
+    const open = available.filter(q => q.id !== reserve.odhadovacka);
+    const sizes = new Map();
+    open.forEach(q => sizes.set(cellKey(q.kat,q.b),(sizes.get(cellKey(q.kat,q.b)) || 0)+1));
+    const preference = open.filter(q => q.b === 15 && sizes.get(cellKey(q.kat,q.b)) > 1);
+    const pick = choose(preference.length ? preference : open);
+    if (!pick) throw new Error("Finále potřebuje jednu další nepoužitou otázku ve vybraných kategoriích.");
+    reserve.finale = pick.id;
+  }
+  if (plan.some(m => MODES[m].board || MODES[m].rapid) && !available.some(q => !Object.values(reserve).includes(q.id))) {
+    throw new Error("Pro tabuli nebo Rychlopalbu nezbývá žádná otázka. Vyber další kategorii, přidej otázky nebo obnov historii.");
+  }
+  return reserve;
+}
+let goConfirm = 0;
+$("#go").onclick = () => {
+  const ks = cfg.kat.filter(k => baseCats.has(k) || extra.includes(k));
+  if (!ks.length) return msg("Vyber alespoň jednu kategorii.");
+  const plan = orderModes(cfg.modes);
+  if (!plan.length) return msg("Vyber alespoň jeden režim.");
+  let reserve;
+  try { reserve = plannedQuestions(plan,ks); } catch (error) { return msg(error.message); }
+  if (save && !save.over && Date.now() >= goConfirm) {
+    goConfirm = Date.now()+3000;
+    return msg("Je uložená jiná hra. Dalším klepnutím na Zahájit hru ji nahradíš.");
+  }
+  goConfirm = 0;msg("");unlockSound();
+  const T = nums(cfg.n).map(i => ({n:(cfg.names[i] || "").trim() || `Tým ${i+1}`,c:cfg.cols[i],s:0,ok:0,bad:0,kt:{},j:{h:1,t:1,d:1}}));
+  G = {id:uid(), plan, ix:0, mode:plan[0], ks, T, act:cfg.start === "r" ? Math.floor(Math.random()*cfg.n) : cfg.start,
+    done:{}, sec:null, o:{steal:cfg.steal,jok:cfg.jok,opts:cfg.opts,secret:cfg.secret}, lim:cfg.lim, snap:[], tie:null, over:false, reserve};
+  saveConfig();initStage();showG();beep(S.sel);
+};
+
+/* Tabule a přechody mezi koly. */
+function initStage() {
+  cur = null;tmr.on = false;
+  G.mode = G.plan[G.ix];G.after = false;G.done = {};G.snap = [];G.tie = null;
+  G.round = mode().rapid ? {teams:nums(G.T.length).map(i => (G.act+i)%G.T.length),pos:0,counts:nums(G.T.length).map(() => 0),running:false} : {};
+  G.sec = mode().board && G.o.secret ? choose(boardSlots(G.ks,reserved())) || null : null;
+  persist();
+}
+function showG() { view("game"); board(); score(); }
+function board() {
+  const onBoard = mode().board && !G.after;
+  $("#brd").hidden = !onBoard;
+  $("#stage").hidden = onBoard;
+  $("#game-mode").textContent = `${G.ix+1} / ${G.plan.length} · ${mode().name}`;
+  $("#pg").textContent = (onBoard ? `Zbývá políček ${left()} z ${G.ks.length*3} · ` : "")+`Nepoužitých otázek ${remaining()}`;
+  $("#und").disabled = !G.snap.length || !!cur;
+  if (!onBoard) return renderStage();
+  const scroll = $("#brd").scrollLeft;
+  const skip = reserved();
+  const cells = points.flatMap(b => G.ks.map(k => {
+    const id = cellKey(k,b), done = G.done[id], no = !bucket(k,b).some(q => unused(q,skip));
+    return `<button class="cl" data-id="${esc(id)}" aria-label="${esc(k)}, ${b} bodů${done ? ", odehráno" : no ? ", bez otázek" : ""}" ${done || no ? "disabled" : ""}>${done ? "✓" : no ? "–" : b}</button>`;
+  }));
+  const headers = G.ks.map(k => `<div class="ch"><i>${ic(k)}</i>${esc(k)}</div>`);
+  $("#brd").innerHTML = `<div class="bd" style="--columns:${G.ks.length}">${headers.join("")}${cells.join("")}</div>`;
+  $("#brd").scrollLeft = scroll;
+}
+function renderStage() {
+  const step = G.round, id = G.mode;
+  let h = `<span class="round-id">Kolo ${G.ix+1} z ${G.plan.length}</span>`;
+  if (G.after) {
+    const next = MODES[G.plan[G.ix+1]];
+    h += `<h1>Kolo dokončeno</h1>${mode().rapid ? rapidCounts() : ""}<div class="actions"><button class="primary" data-stage="next">Pokračovat · ${next?.name || "Výsledky"}</button></div>`;
+  } else if (mode().rapid) {
+    const i = step.teams[step.pos], name = G.T[i]?.n;
+    h += `<h1>Rychlopalba</h1><p>${mode().hint}</p>${rapidCounts()}`;
+    if (name && pool().length) h += `<div class="actions"><button class="primary" data-stage="rapid">Spustit 60 s · ${esc(name)}</button></div>`;
+    else h += `<p class="notice">${name ? "Pro další tým už nezbývají otázky." : "Všechny týmy dokončily Rychlopalbu."}</p><div class="actions"><button class="primary" data-stage="finish">Uzavřít Rychlopalbu</button></div>`;
+  } else if (id === "odhadovacka") {
+    const q = reservedQuestion(id);
+    h += `<h1>Odhadovačka</h1><p>Zapiš odhady týmů. Při stejné odchylce získají body všechny nejbližší týmy.</p><div class="actions"><button class="primary" data-stage="${q ? "estimate" : "finish"}">${q ? "Otevřít odhad" : "Pokračovat bez odhadu"}</button></div>${q ? "" : '<p class="notice">Z vybraných kategorií už nezbývá žádný odhad.</p>'}`;
+  } else if (id === "finale") {
+    const q = reservedQuestion(id);
+    h += `<h1>Finále</h1><p>Nejdřív zapiš sázky. Správná odpověď sázku přičte, chybná nebo chybějící ji odečte.</p>`;
+    if (!q) h += `<p class="notice">Z vybraných kategorií už nezbývá otázka.</p><button class="primary" data-stage="finish">Zobrazit výsledky</button>`;
+    else h += `<form id="bets-form" novalidate><div class="bet-grid">${G.T.map((t,i) => `<label>${esc(t.n)}<small>${t.s} b · sázka 0 až ${maxBet(t)} b</small><input type="number" inputmode="numeric" min="0" max="${maxBet(t)}" step="1" id="bet-${i}" value="${esc(step.bets?.[i] ?? 0)}" required></label>`).join("")}</div><p id="bet-error" class="bets-note" role="alert" hidden></p><div class="actions"><button type="submit" class="primary">Uzamknout sázky a otevřít otázku</button></div></form>`;
+  }
+  $("#stage").innerHTML = `<div class="stage-card">${h}</div>`;
+}
+function rapidCounts() {
+  return `<ul class="round-list">${G.round.teams.map(i => `<li><span>${esc(G.T[i].n)}</span><b>${G.round.counts[i]} správně</b></li>`).join("")}</ul>`;
+}
+function reservedQuestion(id) {
+  const chosen = bankById.get(G.reserve[id]);
+  if (chosen && G.ks.includes(chosen.kat) && !used.has(chosen.id) && (id !== "odhadovacka" || chosen.typ === "odhad")) return chosen;
+  return choose(pool().filter(q => id !== "odhadovacka" || q.typ === "odhad"));
+}
+function finishStage() {
+  if (G.over || ending) return;
+  if (G.ix+1 < G.plan.length) {
+    G.after = true;delete G.reserve[G.mode];board();score();persist();
+    return;
+  }
+  const top = rankOrder(G.T).filter(t => t.rank === 1).map(t => t.i);
+  if (!G.plan.includes("finale") && top.length > 1 && DB.length) {
+    G.tie = top;
+    cur = {state:"tiein",tie:true};
+    drawQ();persist();
+  } else endGame();
+}
+$("#stage").onclick = e => {
+  const button = e.target.closest("button[data-stage]");
+  if (!button || cur || ending) return;
+  unlockSound();
+  switch(button.dataset.stage) {
+    case "next": G.ix++;initStage();showG();if (mode().board && !left()) { toast("Pro tuto tabuli nezbyly otázky."); finishStage(); }break;
+    case "rapid": beginRapid();break;
+    case "estimate": {
+      const q = reservedQuestion(G.mode);
+      if (q) openQ(q.kat,q.b,false,q,"estimate");break;
+    }
+    case "finish": finishStage();break;
+  }
+};
+$("#stage").onsubmit = e => {
+  if (e.target.id !== "bets-form") return;
+  e.preventDefault();
+  if (cur || ending) return;
+  const bets = G.T.map((_,i) => { const val = $("#bet-"+i).value.trim(); return val ? Number(val) : NaN; });
+  const bad = bets.findIndex((v,i) => !Number.isInteger(v) || v < 0 || v > maxBet(G.T[i]));
+  if (bad >= 0) {
+    const p = $("#bet-error");p.hidden = false;p.textContent = `${G.T[bad].n}: sázka musí být celé číslo od 0 do ${maxBet(G.T[bad])}.`;
+    return focusHead("#bet-"+bad);
+  }
+  const q = reservedQuestion("finale");
+  if (q) { G.round.bets = bets;beep(S.final);openQ(q.kat,q.b,false,q,"final"); }
+};
+$("#stage").oninput = e => {
+  if (!e.target.id.startsWith("bet-")) return;
+  if (!G.round.bets) G.round.bets = nums(G.T.length).map(() => 0);
+  G.round.bets[+e.target.id.slice(4)] = e.target.value;
+  persist();
+};
+
+const jk = t => G.o.jok ? ["h","t","d"].map(x => `<s class="${t.j[x] ? "" : "u"}">${{h:"½",t:"⏱",d:"×2"}[x]}</s>`).join(" ") : "";
+function score() {
+  const active = cur && cur.state === "ask" && !cur.group && !cur.tie ? cur.ans : G.act;
+  const locked = ending;
+  $("#sc").innerHTML = G.T.map((t,i) => `<div class="tb ${i === active ? "act" : ""}" data-a="${i}" style="--c:${t.c}"><div class="tn" title="${esc(t.n)}">${i === active ? "▶ " : ""}${esc(t.n)}</div><div class="ts">${t.s}</div><div class="adj"><button data-t="${i}" data-d="-5" aria-label="Odečíst 5 bodů, ${esc(t.n)}" ${locked ? "disabled" : ""}>−5</button><button data-t="${i}" data-d="5" aria-label="Přidat 5 bodů, ${esc(t.n)}" ${locked ? "disabled" : ""}>+5</button></div><div class="jk">${jk(t)}</div></div>`).join("");
+}
+$("#sc").onclick = e => {
+  if (!G || ending) return;
+  const button = e.target.closest("button[data-t]");
+  if (button) {
+    const team = +button.dataset.t, delta = +button.dataset.d;
+    addUndo({adjust:{team,delta}});
+    G.T[team].s += delta;
+    if (cur?.before) cur.before.T[team].s += delta;
+    score();if (!cur) board();persist();return;
+  }
+  const team = e.target.closest(".tb");
+  if (team && !cur) { G.act = +team.dataset.a;score();persist();toast("Na řadě: "+G.T[G.act].n); }
+};
+$("#und").onclick = () => {
+  if (cur || !G.snap.length || ending) return;
+  const value = G.snap.pop(), s = typeof value === "string" ? {before:JSON.parse(value)} : value;
+  if (s.adjust) G.T[s.adjust.team].s -= s.adjust.delta;
+  else restore(s.before);
+  if (s.historyId) used.delete(s.historyId);
+  persist(!!s.historyId);board();score();toast("Poslední akce vrácena");
+};
+conf($("#fin"), () => { if (!cur) endGame(); }, "Potvrdit konec hry");
+$("#brd").onclick = e => {
+  const c = e.target.closest(".cl");
+  if (!c || c.disabled || cur || ending) return;
+  const [k,b] = c.dataset.id.split("|");
+  openQ(k,+b);
+};
+
+/* Otázka, časomíra a vyhodnocení. */
+function startTimer(seconds) { Object.assign(tmr,{on:true,left:seconds,max:seconds,t:Date.now()}); }
+function advanceClock(now = Date.now()) {
+  if (!tmr.on) return false;
+  tmr.left = Math.max(0,tmr.left - Math.max(0,now-tmr.t)/1000);
+  tmr.t = now;
+  if (tmr.left > 0) return false;
+  tmr.on = false;
+  return true;
+}
+function tick() {
+  if (!cur || cur.state !== "ask" || !tmr.on) return;
+  if (advanceClock()) {
+    beep(S.time);
+    if (mode().rapid && !cur.tie) return endRapid(true);
+    persist();
+  }
+  drawT();
+}
+setInterval(tick,100);
+document.addEventListener("visibilitychange",() => { if (!document.hidden) tick(); });
+function toggleTimer() {
+  if (!cur || cur.state !== "ask") return;
+  tick();
+  if (!cur || cur.state !== "ask" || tmr.left <= 0) return;
+  tmr.on = !tmr.on;tmr.t = Date.now();drawT();persist();
+}
+function openQ(k,b,tie = false, picked = null, group = null) {
+  if (ending || (cur && cur.state !== "tiein")) return;
+  let q = picked;
+  if (tie) {
+    const candidates = pool();
+    const unusedAny = DB.filter(x => !used.has(x.id));
+    q = choose(candidates.length ? candidates : unusedAny);
+    if (!q) { q = choose(DB); if (q) toast("Rozstřel používá dříve položenou otázku."); }
+  } else if (!q) q = choose(avail(k,b));
+  if (!q) return toast("V této skupině došly nepoužité otázky.");
+  const type = typeFor(q), kind = answerKind(q,G.o.opts);
+  const historyId = used.has(q.id) ? null : q.id;
+  const before = !tie && !group && !mode().rapid ? capture() : null;
+  const choiceOrder = type.choices ? sh(nums(type.choices(q)?.length || 0)) : [];
+  const order = kind === "order" ? sh(nums(q.polozky.length)) : [];
+  if (order.length && type.check(q,order)) order.push(order.shift());
+  used.add(q.id);
+  cur = {q,k:q.kat,b:q.b,tie,tried:[G.act],ans:G.act,sel:null,x:[],hid:[],doubled:[],ord:choiceOrder,order,
+    state:"ask",gain:0,w:-1,before,historyId,kind,group,entry:"",entries:G.T.map(() => kind === "order" ? [] : "")};
+  if (!mode().rapid || tie) startTimer(G.lim);
+  if ((!mode().rapid || tie) && group !== "final") beep(!tie && mode().board && G.sec === cellKey(q.kat,q.b) ? S.sec : S.sel);
+  drawQ(true);score();persist(!!historyId);
+}
+function drawT() {
+  const b = $("#bar"), t = $("#tt");
+  if (!b || !t) return;
+  const seconds = Math.ceil(tmr.left);
+  b.style.width = Math.min(100,tmr.left / tmr.max * 100)+"%";
+  const text = tmr.left <= 0 ? "ČAS VYPRŠEL!" : `${seconds} s${tmr.on ? "" : " · pauza"}`;
+  if (t.textContent !== text) t.textContent = text;
+  $("#q").classList.toggle("late",tmr.left <= 0 && cur?.state === "ask");
+  const p = $("#q [data-pause]");
+  if (p) { p.disabled = tmr.left <= 0;p.textContent = tmr.on ? "Pozastavit" : "Spustit čas"; }
+}
+const timeHTML = () => `<div class="tmr" aria-hidden="true"><div id="bar"></div></div><div class="q-time"><div id="tt"></div>${cur.state === "ask" ? '<button data-pause>Pozastavit</button>' : ""}</div>`;
+function questionMedia(q) {
+  const image = q.svg ? mediaURL("data:image/svg+xml," + encodeURIComponent(q.svg),"img") : mediaURL(q.img,"img");
+  const audio = mediaURL(q.audio,"audio");
+  if (!image && !audio && !q.prepis) return "";
+  return `<div class="q-media">${image ? `<img src="${esc(image)}" referrerpolicy="no-referrer" alt="${esc(q.alt || "Obrázek k otázce")}">` : ""}${audio ? `<audio controls preload="none" src="${esc(audio)}" aria-label="Zvuk k otázce"></audio>` : ""}<p data-media-error hidden>Médium nelze načíst. Použij text otázky${q.prepis ? " nebo přepis" : ""}.</p>${q.prepis ? `<details ${image || audio ? "" : "open"}><summary>Přepis nebo náhradní zadání</summary><p>${esc(q.prepis)}</p></details>` : ""}</div>`;
+}
+function optionsHTML(c) {
+  if (c.kind !== "choice") return "";
+  const options = typeFor(c.q).choices(c.q);
+  return `<div class="qo">${c.ord.map((o,i) => {
+    const correct = typeFor(c.q).check(c.q,o);
+    const rev = c.state === "rev", hidden = !rev && c.hid.includes(o), excluded = !rev && c.x.includes(o);
+    let style = rev ? correct ? "ok" : "bad" : hidden ? "hid" : excluded ? "x" : c.sel === o ? "sel" : "";
+    return `<button class="op ${style}" data-p="${i}" aria-pressed="${c.sel === o}" ${rev || hidden || excluded || c.state !== "ask" || c.group ? "disabled" : ""}><span>${"ABC"[i]}</span>${esc(options[o])}${rev && correct ? ' <span aria-label="správná volba">✓</span>' : ""}</button>`;
+  }).join("")}</div>`;
+}
+function orderHTML(c) {
+  return `<ol class="order-list">${c.order.map((item,i) => `<li><span>${i+1}. ${esc(c.q.polozky[item])}</span><button data-sort="${i}" data-step="-1" aria-label="Posunout položku ${i+1} výš" ${i === 0 ? "disabled" : ""}>↑</button><button data-sort="${i}" data-step="1" aria-label="Posunout položku ${i+1} níž" ${i === c.order.length-1 ? "disabled" : ""}>↓</button></li>`).join("")}</ol>`;
+}
+function answerHTML(c) {
+  if (c.kind === "choice") return optionsHTML(c);
+  if (c.state !== "ask" || c.tie) return "";
+  if (c.kind === "order") return orderHTML(c);
+  const label = c.kind === "number" ? `Odhad${c.q.jednotka ? ` v ${c.q.jednotka}` : ""}` : "Odpověď";
+  return `<label class="prompt-field">${esc(label)} <input type="text" autocomplete="off" ${c.kind === "number" ? 'inputmode="decimal"' : ""} maxlength="500" id="answer" value="${esc(c.entry)}"></label>`;
+}
+function groupFields(c, i) {
+  const q = c.q, value = c.entries[i];
+  if (c.group === "estimate" || c.kind === "number" || c.kind === "text") {
+    const label = c.group === "estimate" || c.kind === "number" ? `Odhad${q.jednotka ? ` (${q.jednotka})` : ""}` : "Odpověď";
+    const keyboard = c.group === "estimate" || c.kind === "number" ? 'inputmode="decimal"' : "";
+    return `<label>${esc(label)}<input type="text" ${keyboard} maxlength="500" autocomplete="off" data-entry="${i}" value="${esc(value)}"></label>`;
+  }
+  if (c.kind === "choice") {
+    const opts = typeFor(q).choices(q);
+    return `<label>Odpověď<select data-entry="${i}"><option value="">Bez odpovědi</option>${c.ord.map((o,j) => `<option value="${o}" ${String(value) === String(o) ? "selected" : ""}>${"ABC"[j]} · ${esc(opts[o])}</option>`).join("")}</select></label>`;
+  }
+  return nums(q.polozky.length).map(j => `<label>Pozice ${j+1}<select data-entry="${i}" data-order-pos="${j}"><option value="">—</option>${c.order.map(o => `<option value="${o}" ${value[j] === String(o) ? "selected" : ""}>${esc(q.polozky[o])}</option>`).join("")}</select></label>`).join("");
+}
+function groupHTML(c) {
+  if (c.state === "rev") {
+    return `<div class="ca">Správná odpověď: <b>${esc(typeFor(c.q).correct(c.q))}</b></div><ul class="group-outcomes">${c.outcomes.map((o,i) => `<li><strong>${esc(G.T[i].n)}</strong><small>${esc(o.label)}${o.detail ? ` · ${esc(o.detail)}` : ""}</small><b class="${o.delta < 0 ? "loss" : ""}">${signed(o.delta)} b</b></li>`).join("")}</ul>${explanation(c.q)}${continueHTML()}`;
+  }
+  const preview = c.group === "final" && c.kind === "choice" ? optionsHTML(c) : "";
+  return `${preview}<div class="group-grid">${G.T.map((t,i) => `<div class="entry-team group-input"><strong>${esc(t.n)}</strong>${c.group === "final" ? `<br><small>Sázka ${G.round.bets[i]} b</small>` : ""}${groupFields(c,i)}</div>`).join("")}</div><p id="group-error" class="q-feedback" role="alert"></p><div class="jr"><button class="primary" data-group>Vyhodnotit ${c.group === "estimate" ? "odhady" : "finále"}</button></div><p class="q-foot">${c.group === "estimate" ? "Prázdná pole zůstanou bez odhadu." : "Za prázdnou odpověď tým ztrácí sázku."}</p>`;
+}
+const explanation = q => q.v ? `<div class="ex">💡 ${esc(q.v)}</div>` : "";
+const continueHTML = () => `<div class="jr"><button class="go" data-ct style="max-width:420px;margin:0">${cur.group === "final" ? "Zobrazit výsledky" : "Pokračovat"} ▶</button></div>`;
+function canHalf(c) {
+  return c.kind === "choice" && c.ord.length === 3 && c.ord.some(o => !typeFor(c.q).check(c.q,o) && !c.hid.includes(o) && !c.x.includes(o));
+}
+function drawQ(resetScroll = false) {
+  const c = cur, T = G.T, overlay = $("#q");
+  let h;
+  if (c.state === "tiein") {
+    h = `<div class="qh">⚔️ REMÍZA</div><div class="qt">Rozstřel mezi:<br>${G.tie.map(i => esc(T[i].n)).join(" · ")}</div><div class="jr"><button class="primary" data-go>Zahájit rozstřel</button><button data-tie-end>Ukončit remízou</button></div>`;
+  } else {
+    const q = c.q, sec = !c.tie && !c.group && !mode().rapid && G.sec === cellKey(c.k,c.b);
+    const highlighted = !c.tie && !c.group && c.doubled.includes(c.ans);
+    const rapid = mode().rapid && !c.tie;
+    h = `<div class="qh">${c.tie ? "⚔️ ROZSTŘEL" : `${ic(c.k)} ${esc(c.k)} · ${rapid ? 5 : c.b} b`}${sec ? " · ⭐ TAJNÉ POLÍČKO ×2" : ""}${highlighted ? " · ×2 ŽOLÍK" : ""}</div>`;
+    if (!c.tie && !c.group) h += `<div class="an" style="--c:${T[c.ans].c}">${rapid ? `Rychlopalba · ${esc(T[c.ans].n)} · ${G.round.counts[c.ans]} správně` : `Odpovídá: ${esc(T[c.ans].n)}${c.tried.length > 1 ? " (krádež)" : ""}`}</div>`;
+    if (c.group) h += `<div class="an" style="--c:#e8b931">${mode().name}</div>`;
+    h += timeHTML()+`<div class="qt">${esc(q.q)}</div>`+questionMedia(q);
+    if (c.group) h += groupHTML(c);
+    else if (c.state === "rev") {
+      h += optionsHTML(c)+`<div class="ca">Správná odpověď: <b>${esc(typeFor(q).correct(q))}</b></div>`+explanation(q);
+      if (c.w >= 0) h += `<div class="ca"><b>+${c.tie ? 1 : c.gain} b: ${esc(T[c.w].n)}</b></div>`;
+      else h += `<div class="ca">${rapid ? `${esc(T[c.ans].n)} · ${G.round.counts[c.ans]} správně za kolo` : "Body nezískal nikdo."}</div>`;
+      h += continueHTML();
+    } else if (c.state === "steal") {
+      h += optionsHTML(c)+`<div class="ca"><b class="answer-negative">Špatně${mode().risk ? ` · −${c.loss} b` : ""}.</b> Nabídnout otázku týmu:</div><div class="jr">${T.map((t,i) => c.tried.includes(i) ? "" : `<button data-s="${i}" style="border-color:${t.c};border-width:3px">${esc(t.n)}</button>`).join("")}<button class="nob" data-j="x">Nikdo · odhalit odpověď</button></div>`;
+    } else {
+      if (rapid) h += `<p class="q-feedback">${esc(G.round.feedback || "")}</p>`;
+      h += answerHTML(c);
+      if (G.o.jok && !c.tie && !rapid) {
+        const t = T[c.ans];
+        h += `<div class="jr">${[["h","½ Odebrat špatnou",canHalf(c)],["t","⏱ +15 s",true],["d","×2 Dvojnásobek",true]].map(([key,label,ok]) => `<button data-jk="${key}" ${t.j[key] && ok ? "" : "disabled"}>${label}</button>`).join("")}</div>`;
+      }
+      if (c.tie) h += `<div class="jr">${G.tie.map(i => `<button class="okb" data-w="${i}">✔ ${esc(T[i].n)}</button>`).join("")}<button class="nob" data-j="n">✘ Nikdo</button></div>`;
+      else {
+        h += `<p id="answer-error" class="q-feedback" role="status" hidden></p><div class="jr">`;
+        if (c.kind !== "choice" || c.sel != null) h += `<button class="primary" data-submit>Potvrdit odpověď</button>`;
+        if (rapid) h += `<button class="nob" data-skip>Přeskočit</button>`;
+        else h += `<button class="okb" data-j="1">✔ Správně</button><button class="nob" data-j="0">✘ Špatně</button><button data-back>Vrátit otázku</button>`;
+        h += "</div>";
+      }
+    }
+  }
+  const previous = overlay.querySelector(".q-media");
+  const same = c.q && overlay.dataset.qid === c.q.id;
+  overlay.innerHTML = `<div class="q-inner" tabindex="-1">${h}</div>`;
+  overlay.dataset.qid = c.q?.id || "";
+  if (same && previous && overlay.querySelector(".q-media")) overlay.querySelector(".q-media").replaceWith(previous);
+  else overlay.querySelectorAll(".q-media img,.q-media audio").forEach(m => {
+    m.addEventListener("error",() => { m.hidden = true; const p = $("#q [data-media-error]"); if (p) p.hidden = false; });
+  });
+  $("#game").inert = true;
+  overlay.hidden = false;
+  if (resetScroll) { overlay.scrollTop = 0;focusHead("#q .q-inner"); }
+  drawT();
+}
+function pick(i) {
+  if (!cur || cur.state !== "ask" || cur.kind !== "choice" || cur.group) return;
+  const o = cur.ord[i];
+  if (o == null || cur.hid.includes(o) || cur.x.includes(o)) return;
+  if (mode().rapid && !cur.tie) { cur.sel = o; return submitAnswer(); }
+  cur.sel = o;beep(S.sel);drawQ();persist();
+}
+function answerValue(c) {
+  if (c.kind === "choice") return c.sel;
+  if (c.kind === "order") return c.order;
+  return c.kind === "number" ? parseGuess(c.entry) : c.entry.trim() || null;
+}
+function submitAnswer() {
+  if (!cur || cur.state !== "ask" || cur.group || cur.tie) return;
+  const c = cur;
+  tick();
+  if (cur !== c || c.state !== "ask") return;
+  const value = answerValue(c);
+  if (value == null) {
+    const err = $("#answer-error");
+    err.textContent = c.kind === "number" ? "Zadej platné číslo." : "Nejdřív zadej odpověď.";err.hidden = false;
+    return;
+  }
+  judge(typeFor(c.q).check(c.q,value));
+}
+function judge(ok) {
+  const c = cur;
+  if (!c || c.state !== "ask" || c.group || c.tie) return;
+  if (mode().rapid) return rapidAnswer(ok);
+  if (ok) return resolve(c.ans);
+  const stake = gainFor(c.b,G.sec === cellKey(c.k,c.b),c.doubled.includes(c.ans));
+  c.loss = mode().risk ? stake : 0;
+  teamOutcome(G.T[c.ans],c.k,false,-c.loss);
+  if (c.sel != null) c.x.push(c.sel);
+  c.sel = null;
+  c.entry = "";
+  if (G.o.steal && G.T.some((_,i) => !c.tried.includes(i))) {
+    beep(S.no);c.state = "steal";tmr.on = false;drawQ();score();persist();
+  } else resolve(-1);
+}
+function resolve(w) {
+  const c = cur;
+  if (!c || !["ask","steal"].includes(c.state) || c.group) return;
+  c.state = "rev";c.w = w;tmr.on = false;
+  if (c.tie) {
+    if (w >= 0) teamOutcome(G.T[w],c.k,true,1);
+  } else {
+    checkpoint(c.before,c.historyId);
+    c.gain = gainFor(c.b,G.sec === cellKey(c.k,c.b),c.doubled.includes(w));
+    if (w >= 0) teamOutcome(G.T[w],c.k,true,c.gain);
+    G.done[cellKey(c.k,c.b)] = 1;
+    G.act = (G.act+1)%G.T.length;
+  }
+  beep(w >= 0 ? S.ok : S.no);score();persist();drawQ();
+}
+function judgeGroup() {
+  const c = cur, q = c.q, estimate = c.group === "estimate", errors = [];
+  if (c.state !== "ask") return;
+  const values = c.entries.map((s,i) => {
+    const name = G.T[i].n;
+    if (c.kind === "order" && !estimate) {
+      const answer = nums(q.polozky.length).map(j => s[j] ?? "");
+      if (answer.every(v => !v)) return null;
+      if (answer.some(v => !v) || new Set(answer).size !== answer.length) errors.push(`${name}: vyber každou položku právě jednou.`);
+      return answer.map(Number);
+    }
+    if (!String(s).trim()) return null;
+    if (estimate || c.kind === "number") {
+      const n = parseGuess(s);
+      if (n == null) errors.push(`${name}: zadej platné číslo.`);
+      return n;
+    }
+    return c.kind === "choice" ? Number(s) : s.trim();
+  });
+  if (errors.length) { $("#group-error").textContent = errors.join(" "); return; }
+  const matches = estimate ? nearest(values,q.s) : values.map(x => typeFor(q).check(q,x));
+  c.outcomes = values.map((value,i) => {
+    const ok = matches[i], amount = estimate ? q.b : G.round.bets[i];
+    const delta = ok ? amount : estimate ? 0 : -amount;
+    if (value != null || !estimate) teamOutcome(G.T[i],q.kat,ok,delta);
+    const label = value == null ? "Bez odpovědi" : estimate || c.kind === "number" ? fmt(value) : c.kind === "order" ? value.map(o => q.polozky[o]).join(" → ") : c.kind === "choice" ? typeFor(q).choices(q)[value] : value;
+    const detail = estimate ? value != null ? `odchylka ${fmt(Math.abs(value-q.s))}` : "" : ok ? "správně" : "chybně";
+    return {delta,label,detail};
+  });
+  c.state = "rev";tmr.on = false;beep(matches.some(Boolean) ? S.ok : S.no);score();persist();drawQ();
+}
+function hideQ() { $("#q").hidden = true;$("#q").replaceChildren();$("#game").inert = false;cur = null;tmr.on = false; }
+function closeQ() {
+  const c = cur;
+  if (c?.state !== "rev") return;
+  hideQ();
+  if (!remaining() && !c.tie) toast("V bance došly nepoužité otázky.");
+  if (c.tie) {
+    if (c.w >= 0) return endGame();
+    cur = {state:"tiein",tie:true};drawQ(true);persist();return;
+  }
+  if (c.group || (mode().board && !left())) return finishStage();
+  board();score();persist();
+  if (mode().rapid && G.round.pos >= G.round.teams.length) finishStage();
+}
+function back() {
+  if (!cur) return;
+  if (cur.state === "rev") return closeQ();
+  if (!cur.before || cur.tie || cur.group) return;
+  const c = cur;
+  restore(c.before);
+  if (c.historyId) used.delete(c.historyId);
+  hideQ();board();score();persist(!!c.historyId);toast("Otázka vrácena do banky");
+}
+function steal(i) {
+  if (cur.state !== "steal" || !G.T[i] || cur.tried.includes(i)) return;
+  cur.tried.push(i);cur.ans = i;cur.state = "ask";startTimer(G.lim);drawQ();score();persist();
+}
+function joker(key) {
+  const c = cur, t = G.T[c.ans];
+  if (!G.o.jok || c.state !== "ask" || c.tie || c.group || mode().rapid || !t.j[key] || !["h","t","d"].includes(key)) return;
+  if (key === "h" && !canHalf(c)) return;
+  t.j[key] = 0;beep(S.sec);
+  if (key === "h") {
+    const choice = choose(c.ord.filter(o => !typeFor(c.q).check(c.q,o) && !c.hid.includes(o) && !c.x.includes(o)));
+    c.hid.push(choice);
+    if (c.sel === choice) c.sel = null;
+  }
+  if (key === "t") {
+    advanceClock();
+    tmr.left += 15;tmr.max = Math.max(tmr.max,tmr.left);tmr.t = Date.now();tmr.on = true;
+  }
+  if (key === "d") c.doubled.push(c.ans);
+  score();drawQ();persist();
+}
+function beginRapid() {
+  const q = choose(pool()), team = G.round.teams[G.round.pos];
+  if (!q || team == null || cur) return;
+  G.act = team;G.round.running = true;G.round.feedback = "";startTimer(60);beep(S.sel);
+  openQ(q.kat,q.b,false,q);
+}
+function rapidAnswer(ok) {
+  const c = cur;
+  if (!c || c.state !== "ask") return;
+  tick();
+  if (cur !== c || c.state !== "ask") return;
+  teamOutcome(G.T[c.ans],c.k,ok,ok ? 5 : 0);
+  if (ok) G.round.counts[c.ans]++;
+  G.round.feedback = ok ? "Správně · +5 b" : "Bez bodů";
+  beep(ok ? S.ok : S.no);
+  const next = choose(pool());
+  if (next) { cur = null; openQ(next.kat,next.b,false,next); }
+  else endRapid(false);
+}
+function endRapid(expired) {
+  if (!cur || cur.state !== "ask") return;
+  if (expired) teamOutcome(G.T[cur.ans],cur.k,false,0);
+  cur.state = "rev";tmr.on = false;G.round.running = false;G.round.pos++;
+  drawQ();score();persist();
+}
+$("#q").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled || !cur) return;
+  const d = b.dataset, c = cur;
+  if (d.go !== undefined) return openQ(0,0,true);
+  if (d.tieEnd !== undefined) return endGame();
+  if (d.ct !== undefined) return closeQ();
+  if (d.pause !== undefined) return toggleTimer();
+  if (d.p != null) return pick(+d.p);
+  if (d.jk) return joker(d.jk);
+  if (d.s != null) return steal(+d.s);
+  if (d.back !== undefined) return back();
+  if (d.submit !== undefined) return submitAnswer();
+  if (d.group !== undefined) return judgeGroup();
+  if (d.skip !== undefined) return rapidAnswer(false);
+  if (d.w != null && c.tie) return resolve(+d.w);
+  if (d.j === "1" || d.j === "0") return judge(d.j === "1");
+  if (d.j === "n" || d.j === "x") return resolve(-1);
+  if (d.sort != null && c.state === "ask") {
+    const i = +d.sort, j = i + +d.step;
+    [c.order[i],c.order[j]] = [c.order[j],c.order[i]];
+    drawQ();persist();focusHead(`[data-sort="${j}"][data-step="${d.step}"]`);
+  }
+};
+function recordInput(e) {
+  if (!cur || cur.state !== "ask") return;
+  if (e.target.id === "answer") { cur.entry = e.target.value; persist(); }
+  const i = e.target.dataset.entry;
+  if (i == null) return;
+  if (e.target.dataset.orderPos == null) cur.entries[i] = e.target.value;
+  else cur.entries[i][+e.target.dataset.orderPos] = e.target.value;
+  persist();
+}
+$("#q").oninput = recordInput;
+$("#q").onchange = e => { if (e.target.tagName === "SELECT") recordInput(e); };
+addEventListener("keydown",e => {
+  const k = e.key.toLowerCase(), field = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName), button = e.target.closest?.("button,summary,a");
+  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  if (field) {
+    if (k === "enter" && e.target.id === "answer") { e.preventDefault();submitAnswer(); }
+    return;
+  }
+  if (k === "f") fs();
+  else if (k === "m") { cfg.snd = !cfg.snd;saveConfig();toast(cfg.snd ? "Zvuk zapnut" : "Zvuk vypnut"); }
+  else if (cur) {
+    if (k === " " && !button) { e.preventDefault();toggleTimer(); }
+    else if (k.length === 1 && "abc".includes(k)) { e.preventDefault();pick(k.charCodeAt(0)-97); }
+    else if (k === "enter" && !button) {
+      if (cur.state === "tiein") openQ(0,0,true);
+      else if (cur.state === "rev") closeQ();
+      else if (cur.state === "ask" && !cur.group && !cur.tie && (cur.sel != null || cur.kind === "order")) submitAnswer();
+    } else if (k === "escape") back();
+  }
+});
+
+/* Správa banky, přenos dat a historie otázek. */
+const fileText = file => file.text ? file.text() : new Promise((resolve,reject) => {
+  const reader = new FileReader();reader.onload = () => resolve(reader.result);reader.onerror = () => reject(new Error("Soubor se nepodařilo přečíst."));reader.readAsText(file);
+});
+function downloadJSON(name, data) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json;charset=utf-8"}));
+  const a = document.createElement("a");a.href = url;a.download = name;document.body.append(a);a.click();a.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30_000);
+}
+function importError(lines) {
+  const e = new Error(lines[0] || "Import se nepodařil.");e.issues = lines;return e;
+}
+function parseJSON(text) {
+  try { return JSON.parse(text.replace(/^\ufeff/,"")); } catch (error) { throw importError([`Neplatný JSON. ${error.message}`]); }
+}
+function jsonRecords(text) {
+  const data = parseJSON(text);
+  const records = Array.isArray(data) ? data : data?.questions ?? data?.otazky;
+  if (!Array.isArray(records) || (data.version !== undefined && data.version !== 1)) throw importError(["Použij pole otázek nebo objekt s version 1 a polem questions."]);
+  return records.map((source,i) => ({source,label:`Otázka ${i+1}`}));
+}
+function separator(text) {
+  let quoted = false;
+  const counts = {";":0,",":0,"\t":0};
+  for (const c of text) {
+    if (c === '"') quoted = !quoted;
+    if (!quoted && /[\r\n]/.test(c)) break;
+    if (!quoted && own(counts,c)) counts[c]++;
+  }
+  return Object.keys(counts).sort((a,b) => counts[b]-counts[a])[0];
+}
+function csvTable(raw) {
+  const text = raw.replace(/^\ufeff/,"").replace(/\r\n?/g,"\n");
+  const sep = separator(text.trimStart()), rows = [];
+  let field = "", cells = [], quoted = false, closed = false, start = 1, line = 1;
+  function flush() { cells.push(field);field = "";closed = false; }
+  function row() {
+    flush();if (cells.some(c => c.trim())) rows.push({line:start,cells});
+    start = line + 1;cells = [];
+  }
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i+1] === '"') { field += '"';i++; }
+      else if (c === '"') { quoted = false;closed = true; }
+      else field += c;
+    } else if (c === sep) flush();
+    else if (c === "\n") row();
+    else if (c === '"' && !field && !closed) quoted = true;
+    else if ((closed && c.trim()) || c === '"') throw importError([`Řádek ${line}: neplatné uvozovky v CSV.`]);
+    else if (!closed) field += c;
+    if (c === "\n") line++;
+  }
+  if (quoted) throw importError([`Řádek ${start}: v CSV chybí uzavírací uvozovka.`]);
+  if (field || cells.length || closed) row();
+  return rows;
+}
+function csvRecords(text) {
+  const rows = csvTable(text);
+  if (!rows.length) throw importError(["CSV je prázdné."]);
+  const headers = rows.shift().cells.map(x => x.trim());
+  const extras = new Set(["A","B","C","k"]);
+  const unknown = headers.filter(k => !questionFields.has(k) && !extras.has(k));
+  if (unknown.length) throw importError([`Neznámé sloupce CSV: ${unknown.join(", ")}.`]);
+  if (new Set(headers).size !== headers.length) throw importError(["Hlavička CSV má duplicitní sloupce."]);
+  return rows.map(({cells,line}) => {
+    const label = `CSV řádek ${line}`, issues = [];
+    if (cells.length !== headers.length) return {source:null,label,issues:["Počet buněk neodpovídá hlavičce."]};
+    const source = Object.fromEntries(headers.map((h,i) => [h,cells[i].trim()]).filter(([,v]) => v !== ""));
+    for (const k of ["o","polozky","alternativy"]) {
+      if (source[k] === undefined) continue;
+      try { source[k] = JSON.parse(source[k]); } catch { issues.push(`${k}: v buňce musí být platné pole JSON.`); }
+    }
+    if (["A","B","C"].some(k => own(source,k))) {
+      if (source.o !== undefined) issues.push("Použij buď o, nebo sloupce A, B, C.");
+      else source.o = [source.A,source.B,source.C];
+    }
+    delete source.A;delete source.B;delete source.C;
+    if (source.b !== undefined) source.b = parseGuess(source.b);
+    if (source.k !== undefined && /^\d+$/.test(source.k)) source.k = +source.k;
+    if (source.tolerance !== undefined) source.tolerance = parseGuess(source.tolerance);
+    if (source.s !== undefined) {
+      if (source.typ === "pravda") {
+        const v = normalize(source.s);
+        if (["true","1","pravda"].includes(v)) source.s = true;
+        if (["false","0","lez"].includes(v)) source.s = false;
+      } else if (source.typ === "razeni") {
+        try { source.s = JSON.parse(source.s); } catch { issues.push("s: pořadí musí být platné pole JSON."); }
+      } else if (source.typ === "odhad" || source.typ === "abc" || source.o !== undefined || source.k !== undefined) source.s = parseGuess(source.s);
+    }
+    return {source,label,issues};
+  });
+}
+function verifyBatch(records, existing, editing = null) {
+  const issues = [], result = [], ids = new Map(), texts = new Map();
+  for (const q of existing) {
+    if (q.id === editing) continue;
+    ids.set(q.id,`banka (${q.id})`);texts.set(normalize(q.q),`banka (${q.id})`);
+  }
+  for (const {source,label,issues:parseIssues} of records) {
+    for (const issue of parseIssues || []) issues.push(`${label} · ${issue}`);
+    if (parseIssues?.length) continue;
+    const {value:q,errors} = validateQuestion(legacyQuestion(source));
+    for (const problem of errors) issues.push(`${label} · ${problem}`);
+    if (!q) continue;
+    const key = normalize(q.q);
+    if (ids.has(q.id)) issues.push(`${label} · duplicitní ID ${q.id}, už ho má ${ids.get(q.id)}.`);
+    if (texts.has(key)) issues.push(`${label} · duplicitní text otázky, už ho má ${texts.get(key)}.`);
+    if (!ids.has(q.id)) ids.set(q.id,label);
+    if (!texts.has(key)) texts.set(key,label);
+    result.push(q);
+  }
+  if (issues.length) throw importError(issues);
+  return result;
+}
+
+const size = 30, countsSize = 12;
+let bankPage = 0, countsPage = 0, searchTimer, pendingImport = null;
+let editor = null, searchIndex = [], categoryCounts = [];
+const typeOptions = Object.entries(TYPES).map(([k,t]) => `<option value="${k}">${t.name}</option>`).join("");
+$("#q-type").innerHTML = `<option value="">Všechny</option>${typeOptions}`;
+$("#edit-typ").innerHTML = typeOptions;
+function makeIndex() {
+  const count = new Map(cats().map(([name]) => [name,[0,0,0]]));
+  searchIndex = DB.map(q => {
+    if (!count.has(q.kat)) count.set(q.kat,[0,0,0]);
+    count.get(q.kat)[points.indexOf(q.b)]++;
+    return {q, term:normalize(`${q.id} ${q.q} ${q.kat}`)};
+  });
+  categoryCounts = [...count.entries()].sort((a,b) => (b[1].some(Boolean) ? 1 : 0) - (a[1].some(Boolean) ? 1 : 0) || a[0].localeCompare(b[0],"cs"));
+  const select = $("#q-category"), value = select.value;
+  select.innerHTML = `<option value="">Všechny</option>${categoryCounts.map(([k]) => `<option value="${esc(k)}">${esc(k)}</option>`).join("")}`;
+  if (count.has(value)) select.value = value;
+}
+function pager(selector,total,page,step,render) {
+  const p = $(selector), pages = Math.ceil(total/step);
+  if (pages <= 1) { p.replaceChildren();return; }
+  p.innerHTML = `<button data-pg="-1" aria-label="Předchozí strana" ${page <= 0 ? "disabled" : ""}>←</button><span>Strana ${page+1} z ${pages}</span><button data-pg="1" aria-label="Další strana" ${page+1 >= pages ? "disabled" : ""}>→</button>`;
+  p.onclick = e => {
+    const b = e.target.closest("button[data-pg]");
+    if (b && !b.disabled) render(page + +b.dataset.pg);
+  };
+}
+function listBank() {
+  const text = normalize($("#q-search").value), k = $("#q-category").value, b = +$("#q-points").value, typ = $("#q-type").value;
+  const filtered = searchIndex.filter(x => (!text || x.term.includes(text)) && (!k || x.q.kat === k) && (!b || x.q.b === b) && (!typ || x.q.typ === typ));
+  bankPage = Math.max(0,Math.min(bankPage,Math.ceil(filtered.length/size)-1));
+  $("#bank-count").textContent = `${DB.length} v bance · ${remaining()} nepoužitých · zobrazeno ${filtered.length}`;
+  $("#bank-table").hidden = !filtered.length;
+  $("#q-empty").hidden = !!filtered.length;
+  $("#q-empty").textContent = DB.length ? "Filtru neodpovídají žádné otázky." : "Banka je prázdná. Přidej otázku nebo importuj soubor.";
+  $("#q-rows").innerHTML = filtered.slice(bankPage*size,(bankPage+1)*size).map(({q}) => `<tr><td>${esc(q.q)}<small>${esc(q.kat)} · ${typeFor(q).name} · ${esc(q.id)}</small></td><td>${q.b}</td><td><button data-edit="${esc(q.id)}" aria-label="Upravit ${esc(q.id)}">Upravit</button></td></tr>`).join("");
+  pager("#q-pages",filtered.length,bankPage,size,p => { bankPage = p;listBank(); });
+}
+function listCounts() {
+  countsPage = Math.max(0,Math.min(countsPage,Math.ceil(categoryCounts.length/countsSize)-1));
+  $("#q-counts").innerHTML = categoryCounts.slice(countsPage*countsSize,(countsPage+1)*countsSize).map(([k,n]) => `<tr><th scope="row">${esc(k)}</th>${n.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+  pager("#count-pages",categoryCounts.length,countsPage,countsSize,p => { countsPage = p;listCounts(); });
+}
+function showBank() { makeIndex();listBank();listCounts();view("bank");focusHead("#bank-title"); }
+function refreshBank() { makeIndex();listBank();listCounts(); }
+$("#bank-open").onclick = showBank;
+$("#bank-import-jump").onclick = () => {
+  const heading = $("#transfer-title");
+  heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"});
+};
+$("#format-jump").onclick = () => {
+  $("#format").open = true;
+  const heading = $("#format-title");
+  heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"});
+};
+$$("[data-home]").forEach(button => button.onclick = () => { view("setup");rs();focusHead("#workspace-heading"); });
+$(".skip").onclick = e => {
+  const heading = $("main.scr:not([hidden]) h1") || $("#end h1");
+  if (heading) { e.preventDefault();heading.focus({preventScroll:true}); }
+};
+$("#q-search").oninput = () => { clearTimeout(searchTimer);searchTimer = setTimeout(() => { bankPage = 0;listBank(); },130); };
+["#q-category","#q-points","#q-type"].forEach(s => $(s).onchange = () => { bankPage = 0;listBank(); });
+$("#q-rows").onclick = e => { const b = e.target.closest("button[data-edit]");if (b) openEditor(bankById.get(b.dataset.edit)); };
+$("#q-add").onclick = () => openEditor();
+$("#q-export").onclick = () => downloadJSON("otazky-kde-domov-muj.json",{version:1,questions:DB});
+$("#sample-download").onclick = () => downloadJSON("vzor-otazek.json",SAMPLE);
+const importStatus = text => { $("#import-status").textContent = text; };
+function importIssues(error) {
+  const issues = error.issues || [error.message || "Soubor nelze zpracovat."];
+  const d = $("#import-issues");d.hidden = false;d.open = true;
+  $("#import-summary").textContent = `Chyby (${issues.length})`;
+  $("#import-error-list").textContent = issues.join("\n");
+  importStatus("Databáze se nezměnila. Oprav chyby a spusť import znovu.");
+}
+function cancelImport() { pendingImport = null;$("#import-confirm").hidden = true; }
+const updateFileName = prefix => {
+  $("#"+prefix+"-filename").textContent = $("#"+prefix+"-file").files[0]?.name || "Žádný soubor";
+};
+$("#q-replace-cancel").onclick = () => { cancelImport();importStatus("Import byl zrušen."); };
+$("#import-mode").onchange = cancelImport;
+$("#q-file").onchange = () => { cancelImport();updateFileName("q");if ($("#q-file").files.length) $("#q-import-text").value = ""; };
+$("#q-import-text").oninput = () => {
+  cancelImport();
+  if ($("#q-import-text").value.trim()) { $("#q-file").value = "";updateFileName("q"); }
+};
+async function applyImport(records, replace) {
+  const result = await bankWrite((old, registered) => {
+    const put = verifyBatch(records,replace ? [] : old);
+    const rows = replace ? put : [...old,...put];
+    return {rows,put,clear:replace,add:!replace,extra:catalog(rows, array(registered ?? extra)),count:put.length};
+  });
+  indexBank(result.rows,result.extra);bankPage = 0;refreshBank();
+  $("#q-file").value = "";$("#q-import-text").value = "";updateFileName("q");
+  importStatus(`${replace ? "Nová banka" : "Import dokončen"} · ${result.count} ${result.count === 1 ? "otázka" : result.count >= 2 && result.count <= 4 ? "otázky" : "otázek"}.`);
+}
+async function withBankLock(fn) {
+  if (bankBusy) return;
+  bankBusy = true;
+  $$("#q-import,#q-replace,#edit-submit,#edit-delete").forEach(b => b.disabled = true);
+  try { await fn(); } finally {
+    bankBusy = false;
+    $$("#q-import,#q-replace,#edit-submit,#edit-delete").forEach(b => b.disabled = false);
+  }
+}
+$("#q-import").onclick = () => withBankLock(async () => {
+  cancelImport();$("#import-issues").hidden = true;
+  const file = $("#q-file").files[0], pasted = $("#q-import-text").value.trim(), replace = $("#import-mode").value === "replace";
+  if (!file && !pasted) { importStatus("Vyber soubor nebo vlož JSON.");return; }
+  try {
+    importStatus("Kontroluji otázky…");
+    const content = file ? await fileText(file) : pasted;
+    const csv = file && /\.(csv|tsv)$/i.test(file.name);
+    const records = csv ? csvRecords(content) : jsonRecords(content);
+    if (!records.length) throw importError(["Import neobsahuje žádné otázky."]);
+    if (!replace) return await applyImport(records,false);
+    verifyBatch(records,[]);
+    pendingImport = records;
+    $("#import-confirm-text").textContent = `Nahradit všech ${DB.length} otázek novou sadou (${records.length})? Historie použitých ID zůstane uložená.`;
+    $("#import-confirm").hidden = false;importStatus("Soubor je platný. Potvrď nahrazení banky.");
+  } catch (error) { importIssues(error); }
+});
+$("#q-replace").onclick = () => withBankLock(async () => {
+  const pending = pendingImport;
+  if (!pending) return;
+  cancelImport();
+  try { await applyImport(pending,true); } catch (error) { importIssues(error); }
+});
+
+/* Formulář editoru používá stejnou validaci jako JSON a CSV. */
+const field = key => $("#edit-" + key);
+const mediaTypes = ["obrazek","zvuk","schema"];
+function openEditor(q) {
+  if (bankBusy) return;
+  const row = q || {id:"q-"+uid().slice(0,14),kat:$("#q-category").value || cfg.kat[0] || KAT[0][0],b:5,typ:"abc"};
+  editor = {source:q ?? null};
+  $("#editor-title").textContent = q ? "Upravit otázku" : "Přidat otázku";
+  $("#edit-categories").innerHTML = cats().map(([n]) => `<option value="${esc(n)}"></option>`).join("");
+  for (const key of ["id","kat","b","typ","q","v","img","audio","alt","prepis","svg"]) field(key).value = row[key] ?? "";
+  field("id").readOnly = !!q;
+  field("errors").hidden = true;$("#editor-notice").hidden = true;$(".media-fields").open = false;
+  field("delete").hidden = !q;field("delete").textContent = "Smazat otázku";
+  if (q) conf(field("delete"),deleteQuestion,"Potvrdit smazání");
+  drawEditorType(row);
+  view("editor");focusHead("#editor-title");
+}
+function drawEditorType(row = {}, style) {
+  const typ = field("typ").value, media = mediaTypes.includes(typ);
+  const choice = typ === "abc" || (media && (style === "choice" || (style === undefined && !!row.o)));
+  let h = media ? `<label>Forma odpovědi<select id="edit-forma"><option value="text">Textová</option><option value="choice" ${choice ? "selected" : ""}>A, B, C</option></select></label>` : "";
+  if (choice) {
+    h += `<fieldset class="group-fieldset"><legend>Možnosti</legend>${nums(3).map(i => `<label>${"ABC"[i]} <input id="edit-o${i}" type="text" maxlength="500" value="${esc(row.o?.[i] ?? "")}"></label>`).join("")}<label>Správná možnost <select id="edit-s">${nums(3).map(i => `<option value="${i}" ${row.s === i ? "selected" : ""}>${"ABC"[i]}</option>`).join("")}</select></label></fieldset>`;
+  } else if (typ === "pravda") {
+    h += `<label>Správná odpověď <select id="edit-s"><option value="true">Pravda</option><option value="false" ${row.s === false ? "selected" : ""}>Lež</option></select></label>`;
+  } else if (typ === "odhad") {
+    h += `<div class="edit-grid"><label>Správné číslo <input type="text" inputmode="decimal" id="edit-s" value="${esc(row.s ?? "")}"></label><label>Tolerance ± <input type="text" inputmode="decimal" id="edit-tolerance" value="${esc(row.tolerance ?? "")}"></label><label>Jednotka <input type="text" id="edit-jednotka" value="${esc(row.jednotka ?? "")}" maxlength="40"></label></div>`;
+  } else if (typ === "razeni") {
+    const answer = Array.isArray(row.s) ? row.s.map(i => i+1).join(", ") : "";
+    h += `<label>Položky (jedna na řádek) <textarea id="edit-polozky" rows="4">${esc(array(row.polozky).join("\n"))}</textarea></label><label>Správné pořadí (např. 2, 1, 3) <input type="text" id="edit-s" value="${esc(answer)}"></label>`;
+  } else {
+    h += `<label>Správná odpověď <input type="text" id="edit-s" maxlength="500" value="${esc(row.s ?? "")}"></label><label>Další uznávané odpovědi (jedna na řádek) <textarea id="edit-alternativy" rows="2">${esc(array(row.alternativy).join("\n"))}</textarea></label>`;
+  }
+  $("#edit-type-fields").innerHTML = h;
+  if (media) field("forma").onchange = e => drawEditorType({},e.target.value);
+}
+field("typ").onchange = () => drawEditorType();
+$("#editor-back").onclick = () => { if (!bankBusy) showBank(); };
+const splitLines = text => text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+function editorRecord() {
+  const row = {};
+  for (const key of ["id","kat","typ","q","v","img","audio","alt","prepis","svg"]) {
+    if (["id","kat","typ","q"].includes(key) || field(key).value.trim()) row[key] = field(key).value;
+  }
+  row.b = +field("b").value;
+  const value = field("s").value.trim();
+  if (field("o0")) { row.o = nums(3).map(i => field("o"+i).value);row.s = +value; }
+  else if (row.typ === "pravda") row.s = value === "true";
+  else if (row.typ === "odhad") {
+    row.s = parseGuess(value);
+    if (field("tolerance").value.trim()) row.tolerance = parseGuess(field("tolerance").value);
+    if (field("jednotka").value.trim()) row.jednotka = field("jednotka").value;
+  } else if (row.typ === "razeni") {
+    row.polozky = splitLines(field("polozky").value);
+    row.s = value.split(/[,;\s]+/).filter(Boolean).map(s => /^\d+$/.test(s) ? +s-1 : NaN);
+  } else {
+    row.s = value;
+    const more = splitLines(field("alternativy").value);
+    if (more.length) row.alternativy = more;
+  }
+  return row;
+}
+function editorError(error) {
+  const box = field("errors");box.hidden = false;
+  box.innerHTML = (error.issues || [error.message]).map(x => `<li>${esc(x)}</li>`).join("");
+  box.setAttribute("tabindex","-1");box.focus();
+}
+function unchanged(rows, source) {
+  if (source && JSON.stringify(rows.find(q => q.id === source.id)) !== JSON.stringify(source)) {
+    throw new Error("Otázka byla mezitím změněna. Vrať se do banky a otevři ji znovu.");
+  }
+}
+$("#editor-form").onsubmit = e => {
+  e.preventDefault();
+  withBankLock(async () => {
+    const source = editor.source;
+    const records = [{source:editorRecord(),label:"Otázka"}];
+    try {
+      const answer = await bankWrite((old,registered) => {
+        unchanged(old,source);
+        const put = verifyBatch(records,old,source?.id);
+        const rows = [...old.filter(q => q.id !== source?.id),...put];
+        return {rows,put,add:!source,extra:catalog(rows,array(registered ?? extra))};
+      });
+      indexBank(answer.rows,answer.extra);showBank();toast("Otázka uložena");
+    } catch (error) { editorError(error); }
+  });
+};
+function deleteQuestion() {
+  withBankLock(async () => {
+    const source = editor.source;
+    if (!source) return;
+    try {
+      const answer = await bankWrite((old,registered) => {
+        unchanged(old,source);
+        const rows = old.filter(q => q.id !== source.id);
+        return {rows,remove:source.id,extra:catalog(rows,array(registered ?? extra))};
+      });
+      indexBank(answer.rows,answer.extra);showBank();toast("Otázka smazána");
+    } catch (error) { editorError(error); }
+  });
+}
+
+const metric = (n,label) => `<div class="metric"><strong>${esc(n)}</strong><span>${esc(label)}</span></div>`;
+function historyStats() {
+  const left = remaining();
+  $("#history-metrics").innerHTML = metric(DB.length,"Otázky v bance")+metric(DB.length-left,"Použité v bance")+metric(left,"Zbývá nepoužitých");
+  if (!left) $("#used-status").textContent = "Došly nepoužité otázky. Obnov historii nebo rozšiř banku.";
+}
+$("#history-open").onclick = () => { $("#used-status").textContent = "";historyStats();view("history");focusHead("#history-title"); };
+$("#used-export").onclick = () => downloadJSON("historie-otazek.json",{version:1,used:[...used]});
+let historyBusy = false;
+async function setHistory(ids, merge, button) {
+  if (historyBusy) return;
+  historyBusy = true;button.disabled = true;
+  try {
+    const next = new Set(merge ? [...used,...ids] : ids);
+    await kvSet("used",[...next]);used = next;historyStats();
+    $("#used-status").textContent = `${merge || ids.length ? "Historie načtena." : "Historie byla vymazána."} Zbývá ${remaining()} nepoužitých otázek.`;
+  } catch (error) { $("#used-status").textContent = error.message || "Historii nelze uložit."; }
+  finally { historyBusy = false;button.disabled = false; }
+}
+conf($("#used-reset"),() => setHistory([],false,$("#used-reset")),"Potvrdit vymazání historie");
+$("#used-file").onchange = () => updateFileName("used");
+$("#used-import").onclick = async () => {
+  const f = $("#used-file").files[0];
+  if (!f) { $("#used-status").textContent = "Vyber soubor historie ve formátu JSON.";return; }
+  try {
+    const data = parseJSON(await fileText(f));
+    const ids = Array.isArray(data) ? data : data?.used;
+    if (!Array.isArray(ids) || (data.version !== undefined && data.version !== 1) || !ids.every(x => typeof x === "string" && ID_PATTERN.test(x))) throw new Error("Historie musí obsahovat pole platných ID used.");
+    await setHistory(ids,$("#used-policy").value === "merge",$("#used-import"));
+    $("#used-file").value = "";updateFileName("used");
+  } catch (error) { $("#used-status").textContent = error.message; }
+};
+
+/* Výsledky v kv res. Staré záznamy mají d, mode a T; nové navíc ID a pořadí režimů. */
+let endRecord = null, resultPage = 0, returnToEnd = false;
+const dateLabel = d => Number.isFinite(d) && Math.abs(d) <= 8.64e15 ? new Intl.DateTimeFormat("cs-CZ",{dateStyle:"medium",timeStyle:"short"}).format(new Date(d)) : "Starší hra";
+const resultsTeams = r => array(r?.T).filter(t => t && typeof t.n === "string" && typeof t.s === "number" && Number.isFinite(t.s));
+function modeNames(record) {
+  const ids = orderModes(record.modes || [record.mode]);
+  return ids.length ? ids.map(i => MODES[i].name).join(" → ") : "Kvíz";
+}
+function correctRate(ok,bad) { return ok+bad ? `${Math.round(ok/(ok+bad)*100)} %` : "—"; }
+function bestCategories(teams) {
+  const counts = new Map();
+  for (const t of teams) for (const [k,v] of Object.entries(t.kt || {})) {
+    if (+v > 0) counts.set(k,(counts.get(k) || 0) + +v);
+  }
+  if (!counts.size) return "";
+  const max = Math.max(...counts.values());
+  return [...counts].filter(([,n]) => n === max).map(([k]) => k).sort((a,b) => a.localeCompare(b,"cs")).join(", ");
+}
+function teamLine(t) {
+  const ok = +t.ok || 0, bad = +t.bad || 0, cat = bestCategories([t]);
+  return `${ok} správně · ${bad} špatně · ${correctRate(ok,bad)}${cat ? " · nejlepší kategorie: "+cat : ""}`;
+}
+function celebrate() {
+  const box = $("#confetti");
+  box.replaceChildren();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  box.innerHTML = nums(34).map((_,i) => `<i class="confetti-dot" style="--x:${Math.random()*100}%;--c:${["#ffe17a","#8cc6ff","#fff5cd","#5ae3ac"][i%4]};--life:${1.25+Math.random()*.85}s;--delay:${Math.random()*.32}s;--drift:${Math.round(Math.random()*200-100)}px"></i>`).join("");
+  setTimeout(() => box.replaceChildren(),2600);
+}
+function drawEnd(record, animate) {
+  const ranked = rankOrder(resultsTeams(record));
+  const winners = ranked.filter(x => x.rank === 1);
+  $("#end-title").textContent = winners.length > 1 ? "Remíza na prvním místě" : "Vítěz soutěže";
+  $("#ew").textContent = winners.map(t => t.n).join(" & ");
+  $("#podium").innerHTML = ranked.slice(0,3).map((t,i) => `<div class="podium-block ${t.rank === 1 ? "first" : ""}" style="--c:${colors(t.c) || COL[t.i % COL.length]};--slot:${[2,1,3][i]};--sr:${i+1};--h:${["clamp(115px,18vh,180px)","clamp(94px,14vh,130px)","clamp(85px,12vh,113px)"][i]};--delay:${i*.08}s"><span class="podium-rank">${t.rank}.</span><strong>${esc(t.n)}</strong><b>${t.s} b</b></div>`).join("");
+  $("#el").innerHTML = ranked.map(t => `<li><span>${t.rank}.</span><span><strong>${esc(t.n)}</strong><small>${esc(teamLine(t))}</small></span><b>${t.s} b</b></li>`).join("");
+  const best = bestCategories(ranked);
+  $("#best-cat").textContent = best ? `Nejvíc správných odpovědí padlo v: ${best}.` : "Úspěšnost kategorií se zobrazí po první správné odpovědi.";
+  view("end");focusHead("#ew");
+  if (animate) celebrate();
+}
+function saveResult(record) {
+  return queue(async () => {
+    const db = await IDB();
+    const append = old => {
+      const entries = array(old);
+      return entries.some(x => x?.id === record.id) ? entries : [...entries,record];
+    };
+    if (!db) {
+      const rows = append(mem.kv.get("res"));
+      mem.kv.set("res",rows);mem.kv.set("save",null);return rows;
+    }
+    return new Promise((resolve,reject) => {
+      const t = db.transaction("kv","readwrite"), store = t.objectStore("kv"), req = store.get("res");
+      let rows;
+      req.onsuccess = () => { rows = append(req.result);store.put(rows,"res");store.put(null,"save"); };
+      t.oncomplete = () => resolve(rows);
+      t.onabort = () => reject(t.error || new Error("Výsledky se nepodařilo uložit."));
+    });
+  });
+}
+async function endGame() {
+  if (ending || !G || G.over) return;
+  ending = true;hideQ();G.over = true;
+  const record = {id:G.id,d:Date.now(),mode:G.mode,modes:[...G.plan],T:G.T.map(({n,c,s,ok,bad,kt}) => ({n,c,s,ok,bad,kt:{...kt}}))};
+  endRecord = record;beep(S.win);
+  try { res = await saveResult(record);save = null; }
+  catch { if (!res.some(x => x?.id === record.id)) res = [...res,record];saveFailed(); }
+  finally { ending = false;drawEnd(record,true); }
+}
+function exportResults() { downloadJSON("vysledky-kde-domov-muj.json",{version:1,results:res}); }
+$("#again").onclick = () => {
+  if (!endRecord) return;
+  const teams = resultsTeams(endRecord);
+  cfg = config({...cfg,n:teams.length,names:teams.map(t => t.n),cols:teams.map(t => t.c),kat:G?.ks || cfg.kat,
+    modes:endRecord.modes,lim:G?.lim || cfg.lim,...G?.o});
+  view("setup");rs();$("#go").click();
+};
+$("#end-export").onclick = $("#res-export").onclick = exportResults;
+function resultList() {
+  const rows = [...res].filter(r => resultsTeams(r).length).reverse();
+  const wins = new Map();
+  let ok = 0,bad = 0;
+  for (const r of rows) {
+    const sorted = rankOrder(resultsTeams(r));
+    for (const t of sorted) {
+      ok += +t.ok || 0;bad += +t.bad || 0;
+      if (t.rank !== 1) continue;
+      const key = normalize(t.n), team = wins.get(key) || {name:t.n,alone:0,shared:0};
+      if (sorted[1]?.rank === 1) team.shared++;
+      else team.alone++;
+      wins.set(key,team);
+    }
+  }
+  $("#result-metrics").innerHTML = metric(rows.length,"Odehrané hry")+metric(ok,"Správné odpovědi")+metric(correctRate(ok,bad),"Celková úspěšnost");
+  $("#winners").innerHTML = wins.size ? `<ol class="winner-list">${[...wins.values()].sort((a,b) => (b.alone+b.shared)-(a.alone+a.shared) || a.name.localeCompare(b.name,"cs")).map(w => `<li><strong>${esc(w.name)}</strong> · ${w.alone} samostatně${w.shared ? `, ${w.shared} v remíze` : ""}</li>`).join("")}</ol>` : `<p class="quiet">Zatím není uložený žádný vítěz.</p>`;
+  const step = 10;
+  resultPage = Math.max(0,Math.min(resultPage,Math.ceil(rows.length/step)-1));
+  $("#recent").innerHTML = rows.length ? rows.slice(resultPage*step,(resultPage+1)*step).map(r => {
+    const ranked = rankOrder(resultsTeams(r));
+    const title = ranked.filter(t => t.rank === 1).map(t => t.n).join(" & ");
+    return `<details class="result-entry"><summary>${esc(title)} · ${dateLabel(r.d)}</summary><p>${esc(modeNames(r))}</p><ol>${ranked.map(t => `<li>${esc(t.n)} <b>${t.s} b</b> · ${esc(teamLine(t))}</li>`).join("")}</ol></details>`;
+  }).join("") : `<p class="quiet">Dokončené hry se objeví tady.</p>`;
+  pager("#result-pages",rows.length,resultPage,step,p => {resultPage = p;resultList();});
+}
+function showResults(fromEnd) {
+  returnToEnd = fromEnd;resultPage = 0;resultList();view("results");focusHead("#results-title");
+  kvGet("res",[]).then(rows => {
+    if (!$("#results").hidden) {
+      const latest = array(rows);
+      const missing = res.filter(r => r?.id && !latest.some(x => x?.id === r.id));
+      res = [...latest,...missing];resultList();
+    }
+  }).catch(() => {});
+}
+$("#results-open").onclick = () => showResults(false);
+$("#end-results").onclick = () => showResults(true);
+$("#results-back").onclick = () => {
+  if (returnToEnd && endRecord) drawEnd(endRecord,false);
+  else { view("setup");rs();focusHead("#workspace-heading"); }
+};
+
+boot().catch(error => { view("setup"); rs(); msg(error.message || "Kvíz se nepodařilo načíst."); });
+</script>
+</body>
+</html>
